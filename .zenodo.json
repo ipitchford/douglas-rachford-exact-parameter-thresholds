@@ -1,0 +1,166 @@
+{
+ "title": "Exact relaxation and stepsize thresholds for the sharp Douglas–Rachford residual bound",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Exact relaxation and stepsize thresholds for the sharp Douglas–Rachford residual bound.</p><p><strong>Context.</strong> Douglas–Rachford splitting and its dual form ADMM solve problems of the form &quot;smooth convex term plus simple convex term&quot; and are usually stopped when one step becomes short. For the proximal point method, the special case without a smooth term, the exact worst-case length of the step after N−1 updates with relaxation λ ≤ √2 is λD/[1+(N−1)λ], where D is the initial distance to a fixed point (Wang, Ma, Yang and Zhou). With a smooth term, whose gradient is 1/β-Lipschitz, two parameters can be tuned: the relaxation λ and the proximal parameter γ, measured by θ = γ/β. The question is for which (θ, λ) the same bound holds for every instance and every horizon. The Evidence Press release of 17 December 2026 (https://doi.org/10.5281/zenodo.25345548) proved it for θ ≤ 1 and λ ≤ 11/10 and found violations from λ = 2797/2000. This paper determines two exact points of the boundary of the safe region.</p><p><strong>Results.</strong> (1) Theorem 1 (proved, computer-assisted): the bound holds for all data with γ ≤ β and every horizon exactly when λ ≤ λ* ≈ 1.3966414523, the root of a degree-nine integer polynomial (an algebraic number of degree nine). For every λ &gt; λ* it fails after a single update in three dimensions with γ = β, while every run with two or more updates stays safe through λ = 7/5. This closes the interval left open by the 17 December release and supersedes its numerical estimate 1.3969. (2) Theorem 2 (proved, computer-assisted): at unit relaxation the bound holds for every horizon exactly when θ ≤ θ* ≈ 2.8383882048 (enclosed to 30 digits; θ* is algebraic). It is decided by the sixth residual alone: for every θ &gt; θ* it fails at N = 6 in five dimensions, while every other horizon is safe through θ = 71/25; per-horizon thresholds are enclosed for N ≤ 20. (3) Both thresholds are sharp: the bound is attained up to them and fails, for actual convex functions, beyond them. The proofs combine explicit identities, exact rational certificates and a certified isolation of a polynomial root, and replay in seconds. (4) Numerical only: a performance-estimation map indicates that along the boundary between the two exact points the deciding horizon moves from the second residual to the sixth, and that just beyond either threshold the worst-case excess is small (below 10⁻³ over λ ≤ 1.40 at θ = 1 and θ ≤ 2.9 at λ = 1). An integer-relation search finds no polynomial of degree ≤ 80 and small height vanishing at θ*.</p><p><strong>Related work.</strong> The proximal-point special case and its extremal example are due to Wang, Ma, Yang and Zhou; the cocoercive conjecture is due to Abbaszadehpeivasti and Zamani, and an earlier Evidence Press release (https://doi.org/10.5281/zenodo.23990902) showed why gradient structure is needed. The interpolation conditions follow Taylor, Hendrickx and Glineur; performance estimation (Drori and Teboulle; Ryu, Taylor, Bergeling and Giselsson) is used only for the numerical map. This release extends the release of 17 December 2026 (https://doi.org/10.5281/zenodo.25345548), which is unchanged. No priority claim is made.</p><p><strong>Scope.</strong> Theorem 1 concerns the whole class γ ≤ β (the counterexample uses γ = β); the threshold for a fixed smaller γ is not determined. Theorem 2 concerns λ = 1. The rest of the boundary of the safe region is described only numerically, the minimal polynomial of θ* is open, and the violations need three and five dimensions. Failure of the bound is not divergence: the method converges for 0 &lt; λ &lt; 2. The common ADMM overrelaxation defaults 1.5 to 1.8 lie above λ*, and applying the statements to ADMM needs the corresponding dual term to be smooth.</p><p><strong>Assurance.</strong> AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. Two exact verifiers replay every certificate and check the digests, endpoints and tables printed in the paper; independent programs re-derive the one-update identity and recheck both rational counterexamples in exact arithmetic; an independent performance-estimation program reproduces both thresholds numerically; and each theorem received an adversarial review by a separate language model. At release the frozen package was replayed once from a fresh extraction, and altered copies of the printed data were rejected.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text, figures and data: CC0-1.0. Original code: MIT. Cited works are referenced, not redistributed.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-20",
+ "keywords": [
+  "Douglas–Rachford splitting",
+  "ADMM",
+  "fixed-point residual",
+  "relaxation",
+  "stepsize",
+  "performance estimation",
+  "exact worst-case bounds",
+  "proximal point method",
+  "computer-assisted proof",
+  "rational certificates"
+ ],
+ "notes": "Text, figures, certificates and data CC0-1.0; original code MIT (both in LICENSE).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/douglas-rachford-exact-parameter-thresholds/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/douglas-rachford-exact-parameter-thresholds/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.25345548",
+   "relation": "continues",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-319-48311-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-319-41589-5_4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/moor.2016.0827",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10107-013-0653-0",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF01581204",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.23990902",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TAC.2016.2564160",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/19M1299049",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0329022",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10107-021-01643-0",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s11590-020-01617-9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0716071",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S096249291000005X",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/19M1304854",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/18M1163993",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10107-016-1009-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/16M108104X",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/ijoo.2025.0075",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10107-023-02037-0",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2509.06676",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2612.01305",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2201.11413",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2611.29137",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2410.08890",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ],
+ "doi": "10.5281/zenodo.25459947"
+}

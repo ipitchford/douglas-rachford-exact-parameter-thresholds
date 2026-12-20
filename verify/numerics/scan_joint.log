@@ -1,0 +1,559 @@
+t=0.25 lam=0.1 fail_N=[] 1s
+t=0.25 lam=0.15 fail_N=[] 1s
+t=0.25 lam=0.2 fail_N=[] 2s
+t=0.25 lam=0.25 fail_N=[] 2s
+t=0.25 lam=0.3 fail_N=[] 3s
+t=0.25 lam=0.35 fail_N=[] 3s
+t=0.25 lam=0.4 fail_N=[] 4s
+t=0.25 lam=0.45 fail_N=[] 4s
+t=0.25 lam=0.5 fail_N=[] 5s
+t=0.25 lam=0.55 fail_N=[] 5s
+t=0.25 lam=0.6 fail_N=[] 6s
+t=0.25 lam=0.65 fail_N=[] 7s
+t=0.25 lam=0.7 fail_N=[] 7s
+t=0.25 lam=0.75 fail_N=[] 8s
+t=0.25 lam=0.8 fail_N=[] 8s
+t=0.25 lam=0.85 fail_N=[] 9s
+t=0.25 lam=0.9 fail_N=[] 9s
+t=0.25 lam=0.95 fail_N=[] 10s
+t=0.25 lam=1.0 fail_N=[] 11s
+t=0.25 lam=1.05 fail_N=[] 11s
+t=0.25 lam=1.1 fail_N=[] 12s
+t=0.25 lam=1.15 fail_N=[] 12s
+t=0.25 lam=1.2 fail_N=[] 13s
+t=0.25 lam=1.25 fail_N=[] 14s
+t=0.25 lam=1.3 fail_N=[10] 14s
+t=0.25 lam=1.35 fail_N=[] 15s
+t=0.25 lam=1.4 fail_N=[] 15s
+t=0.25 lam=1.45 fail_N=[2, 10] 16s
+t=0.25 lam=1.5 fail_N=[2] 17s
+t=0.25 lam=1.55 fail_N=[2, 3] 18s
+t=0.25 lam=1.6 fail_N=[2, 3, 4] 18s
+t=0.5 lam=0.1 fail_N=[] 19s
+t=0.5 lam=0.15 fail_N=[] 20s
+t=0.5 lam=0.2 fail_N=[] 20s
+t=0.5 lam=0.25 fail_N=[] 21s
+t=0.5 lam=0.3 fail_N=[] 22s
+t=0.5 lam=0.35 fail_N=[] 22s
+t=0.5 lam=0.4 fail_N=[] 23s
+t=0.5 lam=0.45 fail_N=[] 24s
+t=0.5 lam=0.5 fail_N=[] 24s
+t=0.5 lam=0.55 fail_N=[] 25s
+t=0.5 lam=0.6 fail_N=[] 26s
+t=0.5 lam=0.65 fail_N=[] 26s
+t=0.5 lam=0.7 fail_N=[] 27s
+t=0.5 lam=0.75 fail_N=[] 28s
+t=0.5 lam=0.8 fail_N=[] 28s
+t=0.5 lam=0.85 fail_N=[] 29s
+t=0.5 lam=0.9 fail_N=[] 30s
+t=0.5 lam=0.95 fail_N=[] 31s
+t=0.5 lam=1.0 fail_N=[] 31s
+t=0.5 lam=1.05 fail_N=[] 32s
+t=0.5 lam=1.1 fail_N=[] 33s
+t=0.5 lam=1.15 fail_N=[] 33s
+t=0.5 lam=1.2 fail_N=[] 34s
+t=0.5 lam=1.25 fail_N=[] 35s
+t=0.5 lam=1.3 fail_N=[] 36s
+t=0.5 lam=1.35 fail_N=[] 36s
+t=0.5 lam=1.4 fail_N=[6] 37s
+t=0.5 lam=1.45 fail_N=[2, 10] 38s
+t=0.5 lam=1.5 fail_N=[2] 40s
+t=0.5 lam=1.55 fail_N=[2, 3] 44s
+t=0.5 lam=1.6 fail_N=[2, 3, 4, 8] 45s
+t=0.75 lam=0.1 fail_N=[] 46s
+t=0.75 lam=0.15 fail_N=[] 47s
+t=0.75 lam=0.2 fail_N=[] 48s
+t=0.75 lam=0.25 fail_N=[] 48s
+t=0.75 lam=0.3 fail_N=[] 50s
+t=0.75 lam=0.35 fail_N=[] 51s
+t=0.75 lam=0.4 fail_N=[] 52s
+t=0.75 lam=0.45 fail_N=[] 53s
+t=0.75 lam=0.5 fail_N=[] 54s
+t=0.75 lam=0.55 fail_N=[] 55s
+t=0.75 lam=0.6 fail_N=[] 56s
+t=0.75 lam=0.65 fail_N=[] 57s
+t=0.75 lam=0.7 fail_N=[] 57s
+t=0.75 lam=0.75 fail_N=[] 58s
+t=0.75 lam=0.8 fail_N=[] 59s
+t=0.75 lam=0.85 fail_N=[] 60s
+t=0.75 lam=0.9 fail_N=[] 61s
+t=0.75 lam=0.95 fail_N=[] 61s
+t=0.75 lam=1.0 fail_N=[] 62s
+t=0.75 lam=1.05 fail_N=[] 63s
+t=0.75 lam=1.1 fail_N=[] 64s
+t=0.75 lam=1.15 fail_N=[] 65s
+t=0.75 lam=1.2 fail_N=[] 66s
+t=0.75 lam=1.25 fail_N=[10] 66s
+t=0.75 lam=1.3 fail_N=[] 67s
+t=0.75 lam=1.35 fail_N=[10] 68s
+t=0.75 lam=1.4 fail_N=[] 69s
+t=0.75 lam=1.45 fail_N=[2] 70s
+t=0.75 lam=1.5 fail_N=[2] 71s
+t=0.75 lam=1.55 fail_N=[2, 3, 6] 72s
+t=0.75 lam=1.6 fail_N=[2, 3, 4, 10] 73s
+t=0.9 lam=0.1 fail_N=[] 73s
+t=0.9 lam=0.15 fail_N=[] 74s
+t=0.9 lam=0.2 fail_N=[] 75s
+t=0.9 lam=0.25 fail_N=[] 76s
+t=0.9 lam=0.3 fail_N=[] 77s
+t=0.9 lam=0.35 fail_N=[] 77s
+t=0.9 lam=0.4 fail_N=[] 78s
+t=0.9 lam=0.45 fail_N=[] 79s
+t=0.9 lam=0.5 fail_N=[] 79s
+t=0.9 lam=0.55 fail_N=[] 80s
+t=0.9 lam=0.6 fail_N=[] 81s
+t=0.9 lam=0.65 fail_N=[] 81s
+t=0.9 lam=0.7 fail_N=[] 82s
+t=0.9 lam=0.75 fail_N=[] 83s
+t=0.9 lam=0.8 fail_N=[] 84s
+t=0.9 lam=0.85 fail_N=[] 85s
+t=0.9 lam=0.9 fail_N=[] 85s
+t=0.9 lam=0.95 fail_N=[] 86s
+t=0.9 lam=1.0 fail_N=[] 87s
+t=0.9 lam=1.05 fail_N=[9] 88s
+t=0.9 lam=1.1 fail_N=[] 89s
+t=0.9 lam=1.15 fail_N=[] 90s
+t=0.9 lam=1.2 fail_N=[9] 91s
+t=0.9 lam=1.25 fail_N=[] 92s
+t=0.9 lam=1.3 fail_N=[] 93s
+t=0.9 lam=1.35 fail_N=[] 94s
+t=0.9 lam=1.4 fail_N=[] 95s
+t=0.9 lam=1.45 fail_N=[2, 10] 97s
+t=0.9 lam=1.5 fail_N=[2, 10] 98s
+t=0.9 lam=1.55 fail_N=[2, 3, 9] 100s
+t=0.9 lam=1.6 fail_N=[2, 3, 4, 10] 101s
+t=1.0 lam=0.1 fail_N=[] 102s
+t=1.0 lam=0.15 fail_N=[] 103s
+t=1.0 lam=0.2 fail_N=[] 104s
+t=1.0 lam=0.25 fail_N=[] 105s
+t=1.0 lam=0.3 fail_N=[] 107s
+t=1.0 lam=0.35 fail_N=[] 107s
+t=1.0 lam=0.4 fail_N=[] 109s
+t=1.0 lam=0.45 fail_N=[] 110s
+t=1.0 lam=0.5 fail_N=[] 110s
+t=1.0 lam=0.55 fail_N=[] 111s
+t=1.0 lam=0.6 fail_N=[] 112s
+t=1.0 lam=0.65 fail_N=[] 113s
+t=1.0 lam=0.7 fail_N=[] 114s
+t=1.0 lam=0.75 fail_N=[] 116s
+t=1.0 lam=0.8 fail_N=[] 117s
+t=1.0 lam=0.85 fail_N=[] 118s
+t=1.0 lam=0.9 fail_N=[] 120s
+t=1.0 lam=0.95 fail_N=[] 122s
+t=1.0 lam=1.0 fail_N=[] 124s
+t=1.0 lam=1.05 fail_N=[] 125s
+t=1.0 lam=1.1 fail_N=[] 127s
+t=1.0 lam=1.15 fail_N=[10] 128s
+t=1.0 lam=1.2 fail_N=[] 130s
+t=1.0 lam=1.25 fail_N=[] 132s
+t=1.0 lam=1.3 fail_N=[] 134s
+t=1.0 lam=1.35 fail_N=[] 137s
+t=1.0 lam=1.4 fail_N=[2, 8] 139s
+t=1.0 lam=1.45 fail_N=[2, 8, 9, 10] 140s
+t=1.0 lam=1.5 fail_N=[2, 3, 9] 143s
+t=1.0 lam=1.55 fail_N=[2, 3, 4] 144s
+t=1.0 lam=1.6 fail_N=[2, 3, 4, 7] 146s
+t=1.25 lam=0.1 fail_N=[] 149s
+t=1.25 lam=0.15 fail_N=[] 150s
+t=1.25 lam=0.2 fail_N=[] 152s
+t=1.25 lam=0.25 fail_N=[] 153s
+t=1.25 lam=0.3 fail_N=[] 154s
+t=1.25 lam=0.35 fail_N=[] 155s
+t=1.25 lam=0.4 fail_N=[] 156s
+t=1.25 lam=0.45 fail_N=[] 157s
+t=1.25 lam=0.5 fail_N=[] 158s
+t=1.25 lam=0.55 fail_N=[] 160s
+t=1.25 lam=0.6 fail_N=[] 161s
+t=1.25 lam=0.65 fail_N=[] 162s
+t=1.25 lam=0.7 fail_N=[] 164s
+t=1.25 lam=0.75 fail_N=[] 165s
+t=1.25 lam=0.8 fail_N=[] 167s
+t=1.25 lam=0.85 fail_N=[] 168s
+t=1.25 lam=0.9 fail_N=[] 169s
+t=1.25 lam=0.95 fail_N=[] 170s
+t=1.25 lam=1.0 fail_N=[] 171s
+t=1.25 lam=1.05 fail_N=[] 172s
+t=1.25 lam=1.1 fail_N=[] 173s
+t=1.25 lam=1.15 fail_N=[] 175s
+t=1.25 lam=1.2 fail_N=[] 176s
+t=1.25 lam=1.25 fail_N=[] 177s
+t=1.25 lam=1.3 fail_N=[] 179s
+t=1.25 lam=1.35 fail_N=[8] 180s
+t=1.25 lam=1.4 fail_N=[2] 182s
+t=1.25 lam=1.45 fail_N=[2, 3] 184s
+t=1.25 lam=1.5 fail_N=[2, 3, 9] 185s
+t=1.25 lam=1.55 fail_N=[2, 3, 4, 9] 187s
+t=1.25 lam=1.6 fail_N=[2, 3, 4, 9] 188s
+t=1.5 lam=0.1 fail_N=[] 189s
+t=1.5 lam=0.15 fail_N=[] 190s
+t=1.5 lam=0.2 fail_N=[] 191s
+t=1.5 lam=0.25 fail_N=[] 191s
+t=1.5 lam=0.3 fail_N=[] 192s
+t=1.5 lam=0.35 fail_N=[] 193s
+t=1.5 lam=0.4 fail_N=[] 194s
+t=1.5 lam=0.45 fail_N=[] 195s
+t=1.5 lam=0.5 fail_N=[] 196s
+t=1.5 lam=0.55 fail_N=[] 196s
+t=1.5 lam=0.6 fail_N=[] 198s
+t=1.5 lam=0.65 fail_N=[] 198s
+t=1.5 lam=0.7 fail_N=[] 199s
+t=1.5 lam=0.75 fail_N=[] 200s
+t=1.5 lam=0.8 fail_N=[] 201s
+t=1.5 lam=0.85 fail_N=[] 202s
+t=1.5 lam=0.9 fail_N=[] 202s
+t=1.5 lam=0.95 fail_N=[] 203s
+t=1.5 lam=1.0 fail_N=[] 204s
+t=1.5 lam=1.05 fail_N=[] 205s
+t=1.5 lam=1.1 fail_N=[] 206s
+t=1.5 lam=1.15 fail_N=[9] 207s
+t=1.5 lam=1.2 fail_N=[] 207s
+t=1.5 lam=1.25 fail_N=[10] 208s
+t=1.5 lam=1.3 fail_N=[] 209s
+t=1.5 lam=1.35 fail_N=[9] 210s
+t=1.5 lam=1.4 fail_N=[2, 3, 9] 210s
+t=1.5 lam=1.45 fail_N=[2, 3] 211s
+t=1.5 lam=1.5 fail_N=[2, 3, 4, 9] 212s
+t=1.5 lam=1.55 fail_N=[2, 3, 4, 10] 213s
+t=1.5 lam=1.6 fail_N=[2, 3, 4, 5, 9, 10] 213s
+t=1.75 lam=0.1 fail_N=[] 214s
+t=1.75 lam=0.15 fail_N=[] 215s
+t=1.75 lam=0.2 fail_N=[] 215s
+t=1.75 lam=0.25 fail_N=[] 216s
+t=1.75 lam=0.3 fail_N=[] 217s
+t=1.75 lam=0.35 fail_N=[] 217s
+t=1.75 lam=0.4 fail_N=[] 218s
+t=1.75 lam=0.45 fail_N=[] 219s
+t=1.75 lam=0.5 fail_N=[] 219s
+t=1.75 lam=0.55 fail_N=[] 220s
+t=1.75 lam=0.6 fail_N=[] 221s
+t=1.75 lam=0.65 fail_N=[] 221s
+t=1.75 lam=0.7 fail_N=[] 222s
+t=1.75 lam=0.75 fail_N=[] 223s
+t=1.75 lam=0.8 fail_N=[] 223s
+t=1.75 lam=0.85 fail_N=[] 224s
+t=1.75 lam=0.9 fail_N=[] 225s
+t=1.75 lam=0.95 fail_N=[] 226s
+t=1.75 lam=1.0 fail_N=[] 226s
+t=1.75 lam=1.05 fail_N=[] 227s
+t=1.75 lam=1.1 fail_N=[] 228s
+t=1.75 lam=1.15 fail_N=[] 229s
+t=1.75 lam=1.2 fail_N=[] 229s
+t=1.75 lam=1.25 fail_N=[] 230s
+t=1.75 lam=1.3 fail_N=[8, 9] 231s
+t=1.75 lam=1.35 fail_N=[3] 231s
+t=1.75 lam=1.4 fail_N=[2, 3, 4] 232s
+t=1.75 lam=1.45 fail_N=[2, 3, 4] 233s
+t=1.75 lam=1.5 fail_N=[2, 3, 4, 5] 234s
+t=1.75 lam=1.55 fail_N=[2, 3, 4, 5, 7, 10] 234s
+t=1.75 lam=1.6 fail_N=[2, 3, 4, 5, 6] 235s
+t=2.0 lam=0.1 fail_N=[] 236s
+t=2.0 lam=0.15 fail_N=[] 237s
+t=2.0 lam=0.2 fail_N=[] 237s
+t=2.0 lam=0.25 fail_N=[] 238s
+t=2.0 lam=0.3 fail_N=[] 238s
+t=2.0 lam=0.35 fail_N=[] 239s
+t=2.0 lam=0.4 fail_N=[] 240s
+t=2.0 lam=0.45 fail_N=[] 240s
+t=2.0 lam=0.5 fail_N=[] 241s
+t=2.0 lam=0.55 fail_N=[] 242s
+t=2.0 lam=0.6 fail_N=[] 242s
+t=2.0 lam=0.65 fail_N=[] 243s
+t=2.0 lam=0.7 fail_N=[] 244s
+t=2.0 lam=0.75 fail_N=[] 244s
+t=2.0 lam=0.8 fail_N=[] 245s
+t=2.0 lam=0.85 fail_N=[] 246s
+t=2.0 lam=0.9 fail_N=[] 247s
+t=2.0 lam=0.95 fail_N=[] 248s
+t=2.0 lam=1.0 fail_N=[8] 250s
+t=2.0 lam=1.05 fail_N=[10] 250s
+t=2.0 lam=1.1 fail_N=[] 251s
+t=2.0 lam=1.15 fail_N=[] 252s
+t=2.0 lam=1.2 fail_N=[] 253s
+t=2.0 lam=1.25 fail_N=[] 254s
+t=2.0 lam=1.3 fail_N=[3, 4] 254s
+t=2.0 lam=1.35 fail_N=[2, 3, 4] 255s
+t=2.0 lam=1.4 fail_N=[2, 3, 4, 5, 7] 256s
+t=2.0 lam=1.45 fail_N=[2, 3, 4, 5] 257s
+t=2.0 lam=1.5 fail_N=[2, 3, 4, 5] 258s
+t=2.0 lam=1.55 fail_N=[2, 3, 4, 5, 6, 10] 259s
+t=2.0 lam=1.6 fail_N=[2, 3, 4, 5, 6, 8, 10] 260s
+t=2.25 lam=0.1 fail_N=[] 261s
+t=2.25 lam=0.15 fail_N=[] 262s
+t=2.25 lam=0.2 fail_N=[] 263s
+t=2.25 lam=0.25 fail_N=[] 263s
+t=2.25 lam=0.3 fail_N=[] 264s
+t=2.25 lam=0.35 fail_N=[] 265s
+t=2.25 lam=0.4 fail_N=[] 266s
+t=2.25 lam=0.45 fail_N=[] 267s
+t=2.25 lam=0.5 fail_N=[] 268s
+t=2.25 lam=0.55 fail_N=[] 270s
+t=2.25 lam=0.6 fail_N=[] 271s
+t=2.25 lam=0.65 fail_N=[] 272s
+t=2.25 lam=0.7 fail_N=[] 272s
+t=2.25 lam=0.75 fail_N=[] 273s
+t=2.25 lam=0.8 fail_N=[] 274s
+t=2.25 lam=0.85 fail_N=[] 275s
+t=2.25 lam=0.9 fail_N=[] 276s
+t=2.25 lam=0.95 fail_N=[] 277s
+t=2.25 lam=1.0 fail_N=[] 278s
+t=2.25 lam=1.05 fail_N=[] 279s
+t=2.25 lam=1.1 fail_N=[] 280s
+t=2.25 lam=1.15 fail_N=[] 280s
+t=2.25 lam=1.2 fail_N=[4, 7] 281s
+t=2.25 lam=1.25 fail_N=[3, 4, 5, 9] 282s
+t=2.25 lam=1.3 fail_N=[3, 4, 5, 7, 9, 10] 283s
+t=2.25 lam=1.35 fail_N=[2, 3, 4, 5, 7] 284s
+t=2.25 lam=1.4 fail_N=[2, 3, 4, 5, 6, 9, 10] 285s
+t=2.25 lam=1.45 fail_N=[2, 3, 4, 5, 6] 286s
+t=2.25 lam=1.5 fail_N=[2, 3, 4, 5, 6, 9, 10] 287s
+t=2.25 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 9] 288s
+t=2.25 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 10] 289s
+t=2.5 lam=0.1 fail_N=[] 290s
+t=2.5 lam=0.15 fail_N=[] 291s
+t=2.5 lam=0.2 fail_N=[] 292s
+t=2.5 lam=0.25 fail_N=[] 293s
+t=2.5 lam=0.3 fail_N=[] 293s
+t=2.5 lam=0.35 fail_N=[] 294s
+t=2.5 lam=0.4 fail_N=[] 295s
+t=2.5 lam=0.45 fail_N=[] 296s
+t=2.5 lam=0.5 fail_N=[] 297s
+t=2.5 lam=0.55 fail_N=[] 298s
+t=2.5 lam=0.6 fail_N=[] 298s
+t=2.5 lam=0.65 fail_N=[] 299s
+t=2.5 lam=0.7 fail_N=[] 300s
+t=2.5 lam=0.75 fail_N=[] 301s
+t=2.5 lam=0.8 fail_N=[] 302s
+t=2.5 lam=0.85 fail_N=[] 303s
+t=2.5 lam=0.9 fail_N=[] 304s
+t=2.5 lam=0.95 fail_N=[] 305s
+t=2.5 lam=1.0 fail_N=[8] 306s
+t=2.5 lam=1.05 fail_N=[] 307s
+t=2.5 lam=1.1 fail_N=[] 308s
+t=2.5 lam=1.15 fail_N=[4, 5, 9] 309s
+t=2.5 lam=1.2 fail_N=[4, 5, 6, 10] 310s
+t=2.5 lam=1.25 fail_N=[3, 4, 5, 6, 8, 10] 311s
+t=2.5 lam=1.3 fail_N=[3, 4, 5, 6, 10] 312s
+t=2.5 lam=1.35 fail_N=[2, 3, 4, 5, 6, 9] 313s
+t=2.5 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 9, 10] 314s
+t=2.5 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7] 316s
+t=2.5 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 9, 10] 317s
+t=2.5 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 10] 318s
+t=2.5 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 319s
+t=2.75 lam=0.1 fail_N=[] 320s
+t=2.75 lam=0.15 fail_N=[] 321s
+t=2.75 lam=0.2 fail_N=[] 322s
+t=2.75 lam=0.25 fail_N=[] 323s
+t=2.75 lam=0.3 fail_N=[] 324s
+t=2.75 lam=0.35 fail_N=[] 324s
+t=2.75 lam=0.4 fail_N=[] 325s
+t=2.75 lam=0.45 fail_N=[] 326s
+t=2.75 lam=0.5 fail_N=[] 327s
+t=2.75 lam=0.55 fail_N=[] 327s
+t=2.75 lam=0.6 fail_N=[] 328s
+t=2.75 lam=0.65 fail_N=[] 329s
+t=2.75 lam=0.7 fail_N=[] 330s
+t=2.75 lam=0.75 fail_N=[] 330s
+t=2.75 lam=0.8 fail_N=[] 331s
+t=2.75 lam=0.85 fail_N=[] 332s
+t=2.75 lam=0.9 fail_N=[] 333s
+t=2.75 lam=0.95 fail_N=[] 334s
+t=2.75 lam=1.0 fail_N=[8, 9] 335s
+t=2.75 lam=1.05 fail_N=[5, 6, 10] 336s
+t=2.75 lam=1.1 fail_N=[4, 5, 6, 10] 337s
+t=2.75 lam=1.15 fail_N=[4, 5, 6, 7, 10] 338s
+t=2.75 lam=1.2 fail_N=[3, 4, 5, 6, 7, 9] 339s
+t=2.75 lam=1.25 fail_N=[3, 4, 5, 6, 7, 9, 10] 340s
+t=2.75 lam=1.3 fail_N=[3, 4, 5, 6, 7, 9] 341s
+t=2.75 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8] 342s
+t=2.75 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 343s
+t=2.75 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 10] 344s
+t=2.75 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 10] 344s
+t=2.75 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 345s
+t=2.75 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 346s
+t=2.8384 lam=0.1 fail_N=[] 347s
+t=2.8384 lam=0.15 fail_N=[] 348s
+t=2.8384 lam=0.2 fail_N=[] 349s
+t=2.8384 lam=0.25 fail_N=[] 349s
+t=2.8384 lam=0.3 fail_N=[] 350s
+t=2.8384 lam=0.35 fail_N=[] 351s
+t=2.8384 lam=0.4 fail_N=[] 352s
+t=2.8384 lam=0.45 fail_N=[] 352s
+t=2.8384 lam=0.5 fail_N=[] 353s
+t=2.8384 lam=0.55 fail_N=[] 353s
+t=2.8384 lam=0.6 fail_N=[] 354s
+t=2.8384 lam=0.65 fail_N=[] 355s
+t=2.8384 lam=0.7 fail_N=[] 356s
+t=2.8384 lam=0.75 fail_N=[] 356s
+t=2.8384 lam=0.8 fail_N=[] 357s
+t=2.8384 lam=0.85 fail_N=[] 358s
+t=2.8384 lam=0.9 fail_N=[] 358s
+t=2.8384 lam=0.95 fail_N=[] 359s
+t=2.8384 lam=1.0 fail_N=[] 360s
+t=2.8384 lam=1.05 fail_N=[5, 6, 7, 8] 360s
+t=2.8384 lam=1.1 fail_N=[4, 5, 6, 7, 9] 361s
+t=2.8384 lam=1.15 fail_N=[4, 5, 6, 7] 362s
+t=2.8384 lam=1.2 fail_N=[3, 4, 5, 6, 7, 10] 362s
+t=2.8384 lam=1.25 fail_N=[3, 4, 5, 6, 7, 10] 363s
+t=2.8384 lam=1.3 fail_N=[3, 4, 5, 6, 7, 8] 364s
+t=2.8384 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 9] 365s
+t=2.8384 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 365s
+t=2.8384 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9] 366s
+t=2.8384 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 367s
+t=2.8384 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 368s
+t=2.8384 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 368s
+t=3.0 lam=0.1 fail_N=[] 369s
+t=3.0 lam=0.15 fail_N=[] 369s
+t=3.0 lam=0.2 fail_N=[] 370s
+t=3.0 lam=0.25 fail_N=[] 371s
+t=3.0 lam=0.3 fail_N=[] 372s
+t=3.0 lam=0.35 fail_N=[] 372s
+t=3.0 lam=0.4 fail_N=[] 373s
+t=3.0 lam=0.45 fail_N=[] 374s
+t=3.0 lam=0.5 fail_N=[] 374s
+t=3.0 lam=0.55 fail_N=[] 375s
+t=3.0 lam=0.6 fail_N=[] 376s
+t=3.0 lam=0.65 fail_N=[] 376s
+t=3.0 lam=0.7 fail_N=[] 377s
+t=3.0 lam=0.75 fail_N=[] 378s
+t=3.0 lam=0.8 fail_N=[] 379s
+t=3.0 lam=0.85 fail_N=[] 380s
+t=3.0 lam=0.9 fail_N=[] 381s
+t=3.0 lam=0.95 fail_N=[7] 381s
+t=3.0 lam=1.0 fail_N=[5, 6, 7, 10] 382s
+t=3.0 lam=1.05 fail_N=[5, 6, 7, 8] 383s
+t=3.0 lam=1.1 fail_N=[4, 5, 6, 7, 8] 384s
+t=3.0 lam=1.15 fail_N=[4, 5, 6, 7, 8] 385s
+t=3.0 lam=1.2 fail_N=[3, 4, 5, 6, 7, 8, 10] 386s
+t=3.0 lam=1.25 fail_N=[3, 4, 5, 6, 7, 8, 10] 387s
+t=3.0 lam=1.3 fail_N=[3, 4, 5, 6, 7, 8] 387s
+t=3.0 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 10] 388s
+t=3.0 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9] 389s
+t=3.0 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 390s
+t=3.0 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9] 390s
+t=3.0 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 391s
+t=3.0 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 392s
+t=3.5 lam=0.1 fail_N=[] 393s
+t=3.5 lam=0.15 fail_N=[] 393s
+t=3.5 lam=0.2 fail_N=[] 394s
+t=3.5 lam=0.25 fail_N=[] 394s
+t=3.5 lam=0.3 fail_N=[] 395s
+t=3.5 lam=0.35 fail_N=[] 396s
+t=3.5 lam=0.4 fail_N=[] 396s
+t=3.5 lam=0.45 fail_N=[] 397s
+t=3.5 lam=0.5 fail_N=[] 397s
+t=3.5 lam=0.55 fail_N=[] 398s
+t=3.5 lam=0.6 fail_N=[] 398s
+t=3.5 lam=0.65 fail_N=[] 399s
+t=3.5 lam=0.7 fail_N=[] 400s
+t=3.5 lam=0.75 fail_N=[] 401s
+t=3.5 lam=0.8 fail_N=[8, 9, 10] 401s
+t=3.5 lam=0.85 fail_N=[7, 8, 9, 10] 402s
+t=3.5 lam=0.9 fail_N=[6, 7, 8, 9, 10] 403s
+t=3.5 lam=0.95 fail_N=[5, 6, 7, 8, 9, 10] 404s
+t=3.5 lam=1.0 fail_N=[5, 6, 7, 8, 9, 10] 404s
+t=3.5 lam=1.05 fail_N=[4, 5, 6, 7, 8, 9, 10] 405s
+t=3.5 lam=1.1 fail_N=[4, 5, 6, 7, 8, 9, 10] 406s
+t=3.5 lam=1.15 fail_N=[3, 4, 5, 6, 7, 8, 9] 407s
+t=3.5 lam=1.2 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 408s
+t=3.5 lam=1.25 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 408s
+t=3.5 lam=1.3 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 409s
+t=3.5 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 410s
+t=3.5 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 411s
+t=3.5 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 412s
+t=3.5 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 412s
+t=3.5 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 413s
+t=3.5 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 414s
+t=4.0 lam=0.1 fail_N=[] 415s
+t=4.0 lam=0.15 fail_N=[] 415s
+t=4.0 lam=0.2 fail_N=[] 416s
+t=4.0 lam=0.25 fail_N=[] 417s
+t=4.0 lam=0.3 fail_N=[] 418s
+t=4.0 lam=0.35 fail_N=[] 418s
+t=4.0 lam=0.4 fail_N=[] 419s
+t=4.0 lam=0.45 fail_N=[] 420s
+t=4.0 lam=0.5 fail_N=[] 420s
+t=4.0 lam=0.55 fail_N=[] 421s
+t=4.0 lam=0.6 fail_N=[] 422s
+t=4.0 lam=0.65 fail_N=[10] 423s
+t=4.0 lam=0.7 fail_N=[9, 10] 423s
+t=4.0 lam=0.75 fail_N=[8, 9, 10] 424s
+t=4.0 lam=0.8 fail_N=[7, 8, 9, 10] 425s
+t=4.0 lam=0.85 fail_N=[6, 7, 8, 9, 10] 426s
+t=4.0 lam=0.9 fail_N=[5, 6, 7, 8, 9, 10] 426s
+t=4.0 lam=0.95 fail_N=[5, 6, 7, 8, 9, 10] 427s
+t=4.0 lam=1.0 fail_N=[4, 5, 6, 7, 8, 9, 10] 428s
+t=4.0 lam=1.05 fail_N=[4, 5, 6, 7, 8, 9, 10] 429s
+t=4.0 lam=1.1 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 429s
+t=4.0 lam=1.15 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 430s
+t=4.0 lam=1.2 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 431s
+t=4.0 lam=1.25 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 432s
+t=4.0 lam=1.3 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 433s
+t=4.0 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 434s
+t=4.0 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 434s
+t=4.0 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 435s
+t=4.0 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 436s
+t=4.0 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 437s
+t=4.0 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 438s
+t=5.0 lam=0.1 fail_N=[] 438s
+t=5.0 lam=0.15 fail_N=[] 439s
+t=5.0 lam=0.2 fail_N=[] 439s
+t=5.0 lam=0.25 fail_N=[] 440s
+t=5.0 lam=0.3 fail_N=[] 440s
+t=5.0 lam=0.35 fail_N=[] 441s
+t=5.0 lam=0.4 fail_N=[] 442s
+t=5.0 lam=0.45 fail_N=[] 442s
+t=5.0 lam=0.5 fail_N=[] 443s
+t=5.0 lam=0.55 fail_N=[10] 444s
+t=5.0 lam=0.6 fail_N=[9, 10] 444s
+t=5.0 lam=0.65 fail_N=[8, 9, 10] 445s
+t=5.0 lam=0.7 fail_N=[7, 8, 9, 10] 446s
+t=5.0 lam=0.75 fail_N=[6, 7, 8, 9, 10] 446s
+t=5.0 lam=0.8 fail_N=[6, 7, 8, 9, 10] 447s
+t=5.0 lam=0.85 fail_N=[5, 6, 7, 8, 9, 10] 448s
+t=5.0 lam=0.9 fail_N=[5, 6, 7, 8, 9, 10] 449s
+t=5.0 lam=0.95 fail_N=[4, 5, 6, 7, 8, 9, 10] 449s
+t=5.0 lam=1.0 fail_N=[4, 5, 6, 7, 8, 9, 10] 450s
+t=5.0 lam=1.05 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 451s
+t=5.0 lam=1.1 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 452s
+t=5.0 lam=1.15 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 452s
+t=5.0 lam=1.2 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 453s
+t=5.0 lam=1.25 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 454s
+t=5.0 lam=1.3 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 455s
+t=5.0 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 456s
+t=5.0 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 456s
+t=5.0 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 457s
+t=5.0 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 458s
+t=5.0 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 459s
+t=5.0 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 459s
+t=6.0 lam=0.1 fail_N=[] 460s
+t=6.0 lam=0.15 fail_N=[] 461s
+t=6.0 lam=0.2 fail_N=[] 462s
+t=6.0 lam=0.25 fail_N=[] 462s
+t=6.0 lam=0.3 fail_N=[] 466s
+t=6.0 lam=0.35 fail_N=[] 468s
+t=6.0 lam=0.4 fail_N=[] 469s
+t=6.0 lam=0.45 fail_N=[] 470s
+t=6.0 lam=0.5 fail_N=[10] 470s
+t=6.0 lam=0.55 fail_N=[9, 10] 471s
+t=6.0 lam=0.6 fail_N=[8, 9, 10] 472s
+t=6.0 lam=0.65 fail_N=[7, 8, 9, 10] 473s
+t=6.0 lam=0.7 fail_N=[6, 7, 8, 9, 10] 474s
+t=6.0 lam=0.75 fail_N=[6, 7, 8, 9, 10] 475s
+t=6.0 lam=0.8 fail_N=[5, 6, 7, 8, 9, 10] 476s
+t=6.0 lam=0.85 fail_N=[5, 6, 7, 8, 9, 10] 477s
+t=6.0 lam=0.9 fail_N=[4, 5, 6, 7, 8, 9, 10] 478s
+t=6.0 lam=0.95 fail_N=[4, 5, 6, 7, 8, 9, 10] 479s
+t=6.0 lam=1.0 fail_N=[4, 5, 6, 7, 8, 9, 10] 480s
+t=6.0 lam=1.05 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 480s
+t=6.0 lam=1.1 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 481s
+t=6.0 lam=1.15 fail_N=[3, 4, 5, 6, 7, 8, 9] 482s
+t=6.0 lam=1.2 fail_N=[3, 4, 5, 6, 7, 8, 9, 10] 483s
+t=6.0 lam=1.25 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 484s
+t=6.0 lam=1.3 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 485s
+t=6.0 lam=1.35 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 486s
+t=6.0 lam=1.4 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 487s
+t=6.0 lam=1.45 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 488s
+t=6.0 lam=1.5 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 489s
+t=6.0 lam=1.55 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 490s
+t=6.0 lam=1.6 fail_N=[2, 3, 4, 5, 6, 7, 8, 9, 10] 491s
+DONE 491.0271291732788

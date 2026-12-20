@@ -1,0 +1,75 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      MPLBACKEND: "Agg"
+      UV1: "uv run --no-project --python 3.14 --with sympy==1.14.0 --with mpmath==1.3.0"
+      UV2: "uv run --no-project --python 3.14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.10.4"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Part I verifier (Theorem 1)
+        run: |
+          set -euo pipefail
+          $UV1 sh ./verify/relaxation/verify.sh full | tee "$RUNNER_TEMP/part1.txt"
+          grep -qx "PASS full" "$RUNNER_TEMP/part1.txt"
+      - name: Part II verifier (Theorem 2)
+        run: |
+          set -euo pipefail
+          $UV2 sh verify/stepsize/verify.sh full | tee "$RUNNER_TEMP/part2.txt"
+          grep -qx "PASS: full" "$RUNNER_TEMP/part2.txt"
+      - name: Independent checks (outputs compared without timing lines)
+        run: |
+          set -euo pipefail
+          $UV2 python3 -I -B verify/independent/check_example5d.py verify/stepsize/example.json > "$RUNNER_TEMP/check_example5d.out"
+          $UV2 python3 -I -B verify/independent/check_rational3d.py > "$RUNNER_TEMP/check_rational3d.out"
+          $UV1 python3 -I -B verify/independent/check_two_step_sym.py > "$RUNNER_TEMP/check_two_step_sym.out"
+          for c in check_example5d check_rational3d check_two_step_sym; do
+            grep -vE '^(real|user|sys) ' "verify/independent/$c.out" > "$RUNNER_TEMP/$c.stored"
+            diff "$RUNNER_TEMP/$c.stored" "$RUNNER_TEMP/$c.out"
+            echo "$c equal to the recorded output"
+          done
+      - name: Table regenerated from the stored numerical results
+        run: |
+          set -euo pipefail
+          cd verify/numerics
+          uv run --no-project --python 3.12 --with matplotlib==3.9.2 --with numpy==2.2.6 python3 -I makefig.py ../../paper
+          cd ../..
+          git diff --exit-code paper/tab_map.tex
+          head -c 5 paper/fig_region.pdf | grep -q '%PDF-'
+          git checkout -- paper
+          git diff --quiet
+      - name: Negative controls
+        run: |
+          set -euo pipefail
+          cp -R . "$RUNNER_TEMP/theta"
+          cd "$RUNNER_TEMP/theta"
+          sed -i 's/2\.838388204771799191305150785606 < \\theta_\*/2.838388204771799191305150785605 < \\theta_*/' paper/drparams.tex
+          if git diff --quiet paper/drparams.tex; then echo "tamper did not apply"; exit 1; fi
+          if $UV2 sh verify/stepsize/verify.sh full > out.txt 2>&1; then echo "altered endpoint accepted"; exit 1; fi
+          grep -q "printed endpoint" out.txt
+          cp -R "$GITHUB_WORKSPACE" "$RUNNER_TEMP/digest"
+          cd "$RUNNER_TEMP/digest"
+          sed -i 's/654828c119a8b4d6d1cc130d3257b87c5fcacc3cf3b9ed86f3f0b660a638b819/754828c119a8b4d6d1cc130d3257b87c5fcacc3cf3b9ed86f3f0b660a638b819/' paper/drparams.tex
+          if git diff --quiet paper/drparams.tex; then echo "tamper did not apply"; exit 1; fi
+          if $UV1 sh ./verify/relaxation/verify.sh full > out.txt 2>&1; then echo "altered digest accepted"; exit 1; fi
+          grep -q "FAIL paper digest two.json" out.txt
+          echo "altered endpoint and altered digest rejected"

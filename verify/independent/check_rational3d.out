@@ -1,0 +1,7 @@
+eval 1: active planes ['m1', 'm2'], values {'0': 0.0, 'm1': 223465.75744965492, 'm2': 223465.75744965492}
+eval 2: active planes ['0', 'm1', 'm2'], values {'0': 0.0, 'm1': 0.0, 'm2': 0.0}
+squared gap 8.960809415819674e-06  relative 9.75004095597167e-12
+PASS
+real 0.03
+user 0.02
+sys 0.00

@@ -1,0 +1,7 @@
+top-level lengths [5, 6, 6, 6, 6]
+min smooth slack 9.354604252744797e-11  min convex slack 2.1733183480420273e-12  36|d6|^2-|w1|^2 6.428395069617283e-11
+relative gap 1.9840725523510137e-21
+PASS: strict interpolation (42 ordered pairs each list incl. star) and strict violation
+real 0.06
+user 0.03
+sys 0.01

@@ -1,0 +1,147 @@
+Replay record, 20 December 2026
+macOS, CPython 3.14.7, one thread. Part I additionally uses SymPy 1.14.0 and mpmath 1.3.0.
+Wall times from /usr/bin/time (real seconds). The Part II output labels the ratio theta as t.
+
+== Part I: from the release root
+$ ./verify/relaxation/verify.sh full
+Python 3.14.7 SymPy 1.14.0 mpmath 1.3.0 optimization 1
+PASS  all seven files, exact derivation and rational replay
+PASS  paper digests, printed block inputs and ten minor lists
+PASS  rational example lambda = 698321/500000
+gap = 86386171064148989209786674197783546847720035641449/9640442850133641584076025000000000000000000000000000000
+gap / ||w1||^2 = 9598463451572109912198519355309282983080003960161/984453654596525374741094828620263354999621835720140625000000
+PASS  cross-check 12 block matrices by polarization from changes of remainder
+PASS  cross-check 6 tail matrices by polarization
+PASS  cross-check 12 multiplier signs
+PASS  cross-check 5 shifted coefficients
+REJECTED polynomial elimination
+REJECTED multiplier two-step square
+REJECTED witness witness equality at endpoint
+REJECTED base base coefficient cover
+REJECTED weight weight m=4, kind=1, 1,0
+REJECTED prefix block m=5 matrix A pivot 3
+REJECTED tail tail minor 5, lambda=7/5
+REJECTED root.json Frobenius residue
+REJECTED two.json derivation mismatch two.json
+REJECTED witness.json interval transform
+REJECTED local.json local expansion
+REJECTED blocks.json block pivots
+REJECTED tail.json tail determinant
+REJECTED base.json base faces
+PASS full
+elapsed 7.092 s
+real 8.62
+user 8.10
+sys 0.10
+
+== Part II: from the release root
+$ sh verify/stepsize/verify.sh full
+PASS: verifier manifest 17 files
+Rational R^5 example at 2.83839, 84 oriented inequalities positive. Gap 16070987674043209876224567901212345679/250000000000000000000000000000000000000000000000
+Six prefixes and all six-update blocks at t=71/25 passed.
+Recomputed endpoint bounds, ceilings of exact factors
+  Phi 131
+  remainder 477
+  Jacobian 953
+  Hessian 953
+  G+S 250
+  Gram 4
+  dual 210
+  weight 49 tested, maximum ceiling 1
+  slack 30 tested, maximum ceiling 22
+  slope 21 tested, maximum ceiling 4
+Contraction, ranks and signs passed. N=6 interval 2.838388204771799191305150785606 2.838388204771799191305150785607
+N= 3 6.34784781 6.34784791
+N= 4 3.64291395 3.64291405
+N= 5 2.97653232 2.97653242
+N= 7 2.88638993 2.88639003
+N= 8 3.01614705 3.01614715
+N= 9 3.18492401 3.18492411
+N=10 3.37140121 3.37140131
+N=11 3.56544620 3.56544630
+N=12 3.76544767 3.76544777
+N=13 3.96843395 3.96843405
+N=14 4.16728439 4.16728449
+N=15 4.35824028 4.35824038
+N=16 4.54225023 4.54225033
+N=17 4.71949928 4.71949938
+N=18 4.89024184 4.89024194
+N=19 5.05703316 5.05703326
+N=20 5.22078279 5.22078289
+PASS: all exact arithmetic checks
+Rational R^5 example at 2.83839, 84 oriented inequalities positive. Gap 16070987674043209876224567901212345679/250000000000000000000000000000000000000000000000
+Six prefixes and all six-update blocks at t=71/25 passed.
+Recomputed endpoint bounds, ceilings of exact factors
+  Phi 131
+  remainder 477
+  Jacobian 953
+  Hessian 953
+  G+S 250
+  Gram 4
+  dual 210
+  weight 49 tested, maximum ceiling 1
+  slack 30 tested, maximum ceiling 22
+  slope 21 tested, maximum ceiling 4
+Contraction, ranks and signs passed. N=6 interval 2.838388204771799191305150785606 2.838388204771799191305150785607
+N= 3 6.34784781 6.34784791
+N= 4 3.64291395 3.64291405
+N= 5 2.97653232 2.97653242
+N= 7 2.88638993 2.88639003
+N= 8 3.01614705 3.01614715
+N= 9 3.18492401 3.18492411
+N=10 3.37140121 3.37140131
+N=11 3.56544620 3.56544630
+N=12 3.76544767 3.76544777
+N=13 3.96843395 3.96843405
+N=14 4.16728439 4.16728449
+N=15 4.35824028 4.35824038
+N=16 4.54225023 4.54225033
+N=17 4.71949928 4.71949938
+N=18 4.89024184 4.89024194
+N=19 5.05703316 5.05703326
+N=20 5.22078279 5.22078289
+PASS: all exact arithmetic checks
+Original vs packed oriented inequalities matched on 18 signed examples.
+All 152 Jacobian columns and three signed cubic shifts matched.
+Lift, perturbation and block indexing identities matched on test data.
+Printed digests, intervals, selected rows and 77 example entries matched.
+PASS: 234 targeted internal rejections, including every sign and transport test
+rejected example.json example violation
+rejected example.json example interpolation
+rejected example.json example interpolation
+rejected example.json example margins
+rejected uniform.json edge sign
+rejected uniform.json row sums
+rejected uniform.json row sums
+rejected uniform.json block count
+rejected uniform.json column sums
+rejected uniform.json free coordinates
+rejected uniform.json prefix 10 pivot
+rejected center.json root residual
+rejected center.json data type
+rejected bounds.txt bound transcript
+rejected brackets.json horizon coverage
+rejected brackets.json dimensions or multipliers
+rejected brackets.json axial cancellation
+rejected brackets.json upper slack
+rejected brackets.json lower residual pivot
+rejected brackets.json upper Gram pivot
+rejected brackets.json upper violation
+rejected brackets.json bracket
+PASS: 22 expected nonzero exits in optimized Python
+PASS: full
+real 23.54
+user 21.89
+sys 0.35
+
+== Independent checks (outputs in verify/independent/*.out)
+$ python3 -B verify/independent/check_two_step_sym.py      # 112.9 s, needs SymPy
+$ python3 -B verify/independent/check_example5d.py verify/stepsize/example.json   # 0.06 s
+$ python3 -B verify/independent/check_rational3d.py         # 0.03 s
+
+== Paper
+$ (cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode drparams.tex)
+TeX Live 2026, pdfTeX; 35 pages; no overfull or underfull boxes and no unresolved references.
+
+== Numerics (optional, evidence only; see verify/numerics/README.md)
+$ cd verify/numerics && python refine_joint.py && python postcheck.py && python makefig.py ../../paper   # about 15 min + a few min, CVXPY/Clarabel

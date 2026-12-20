@@ -1,0 +1,2156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,tikz,fancyhdr,graphicx,tabularx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{13314A}
+\definecolor{teal}{HTML}{006A64}
+\definecolor{rust}{HTML}{A63F22}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Exact relaxation and stepsize thresholds for the sharp Douglas-Rachford residual bound},
+ pdfauthor={Anonymous},pdfsubject={CC0 1.0 Universal},pdfcreator={},pdfproducer={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Douglas--Rachford splitting}
+\fancyhead[R]{\small\sffamily\color{teal}Exact parameter thresholds}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\N}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pack}{\operatorname{pack}}
+\newcommand{\ls}{\lambda_*}
+\newcommand{\file}[1]{\texttt{#1.json}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\cert}[2]{\par\noindent\makebox[28mm][l]{\small\texttt{#1}}{\fontsize{9.4}{11.5}\selectfont\texttt{#2}}\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Exact relaxation and stepsize thresholds\\[3pt]
+for the sharp Douglas--Rachford residual bound\par}
+\medskip
+Anonymous\quad $\cdot$\quad 20 December 2026\quad $\cdot$\quad
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}\\[2pt]
+{\small Version 0.1.0-candidate\quad DOI~\href{https://doi.org/10.5281/zenodo.25459947}{10.5281/zenodo.25459947}}
+\end{center}
+\begin{abstract}
+\noindent
+Douglas--Rachford splitting for a smooth convex function plus a nonsmooth
+convex function is usually stopped when one step becomes short. For the
+proximal point method, the special case without a smooth term, the exact
+worst-case length of the step after $N-1$ updates is known. We ask for which
+choices of the two algorithmic parameters, the proximal parameter $\gamma$
+measured against the smoothness scale $\beta$ and the relaxation $\lambda$,
+adding the smooth term costs nothing in this worst case, at every horizon.
+We determine two exact points of the boundary of this safe region. The
+largest relaxation that is safe for every $\gamma\le\beta$ is the algebraic
+number $\lambda_*\approx1.3966414523$ of degree nine; it is decided after a
+single update, at $\gamma=\beta$, while every longer run is safe through $7/5$. At unit
+relaxation the largest safe ratio is $\gamma/\beta=\theta_*\approx2.8383882047$;
+it is decided by the sixth residual alone, while every other horizon is safe
+through $71/25$. Both thresholds are sharp: the bound is attained up to them and
+fails, for actual convex functions in three and five dimensions, beyond them.
+The proofs combine explicit identities, exact rational certificates and a
+certified isolation of a polynomial root. A numerical map of the whole region,
+reported separately, indicates that along its boundary the deciding horizon
+moves from the second residual to the sixth.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\lead{The question in plain terms.}
+Many large convex problems have the form \emph{minimize $f(x)+r(x)$}, where
+$f$ is smooth and $r$ is simple but possibly nonsmooth: a norm penalty, a
+constraint, a total-variation term. Douglas--Rachford splitting and its dual
+form, the alternating direction method of multipliers (ADMM), solve such
+problems by alternating the proximal maps of $f$ and $r$
+\cite{LM,EB,BCbook}. They are normally stopped when one step of the state
+becomes shorter than a tolerance. A guarantee on the length of that step after
+a given number of updates therefore tells a user how long to wait.
+
+For the proximal point method, which is the case $f=0$, the answer is known
+exactly. Wang, Ma, Yang and Zhou~\cite{Wang} proved that after $N-1$ updates
+with relaxation $0<\lambda\le\sqrt2$ the step has length at most
+$\lambda D/[1+(N-1)\lambda]$, where $D$ is the initial distance to a fixed
+point, and that this is attained. Two parameters can be tuned when a smooth
+term is present: the relaxation $\lambda$ and the proximal parameter
+$\gamma$, which we measure by the ratio $\theta=\gamma/\beta$ to the
+smoothness scale $\beta$ ($\nabla f$ is $1/\beta$-Lipschitz). The question is
+for which pairs $(\theta,\lambda)$ the smooth term costs nothing, that is,
+the proximal-point bound remains valid for every smooth $f$, every convex $r$
+and every horizon. An earlier release~\cite{EPsmooth} proved this for
+$\theta\le1$ and $\lambda\le11/10$, found counterexamples from
+$\lambda=2797/2000$, and reported numerically that the boundary should lie
+near $\lambda\approx1.397$ at $\theta=1$ and near $\theta\approx2.8$ at
+$\lambda=1$. This paper determines both of those boundary points exactly.
+
+\lead{The answer in words.}
+(i) Relaxation up to $\lambda_*\approx1.39664$ is safe at every horizon for
+every $\gamma\le\beta$, and nothing larger is: just above $\lambda_*$ a
+three-dimensional example with $\gamma=\beta$ violates the bound after a single
+update. (For a fixed $\gamma<\beta$ the limit may be larger; see
+Section~\ref{sec:map}.) The
+number $\lambda_*$ is algebraic of degree nine. Every run with two or more
+updates stays safe through $\lambda=7/5$, so the bound after a single update
+decides the limit. (ii) At unit relaxation, proximal parameters up to
+$\theta_*\approx2.83839$ times $\beta$ are safe at every horizon, and nothing
+larger is: just above $\theta_*$ a five-dimensional example violates the bound
+at the sixth residual. Every other horizon stays safe through $71/25=2.84$,
+so only the sixth residual decides this limit. (iii) Numerically, along the
+boundary of the safe region between these two points the deciding horizon
+moves step by step from $N=2$ to $N=6$ (Figure~\ref{fig:map}).
+
+\lead{Why this is not routine.}
+Exact worst-case analysis of first-order methods by performance estimation
+\cite{DT,THGmp,THGcomp,RTBG} usually fixes the horizon and solves a small
+semidefinite program numerically. A uniform statement over all horizons,
+with an exact endpoint, needs three things the numerical method does not
+provide: a proof at the endpoint itself, matching counterexamples built from
+actual convex functions, and an argument valid for every horizon. Here the
+two endpoints are set by different short horizons, and in both cases a
+potential that decreases one update at a time cannot reach the endpoint
+(Section~\ref{I:sec:local} gives an explicit obstruction). The violations
+just above the thresholds are also extremely small, of relative size about
+$10^{-11}$ and $10^{-21}$ in our rational examples, below the accuracy of
+standard solvers. This is why the earlier numerical estimate $1.3969$ for
+$\lambda_*$ was off in the fourth decimal place.
+
+\subsection{Setting and main results}
+Let $\Hh$ be a real Hilbert space, $f\colon\Hh\to\R$ convex and Fr\'echet
+differentiable with $\operatorname{Lip}(\nabla f)\le1/\beta$, $\beta>0$,
+and $r\colon\Hh\to\R\cup\{+\infty\}$ proper, lower semicontinuous and convex.
+For fixed $\gamma>0$ and $\lambda>0$, and with
+$\prox_{\gamma r}(v)=\arg\min_y\{r(y)+\N{y-v}^2/(2\gamma)\}$, take the smooth
+proximal step first:
+\begin{equation}\label{I:iteration}
+ x_i=\prox_{\gamma f}(w_i),\quad y_i=\prox_{\gamma r}(2x_i-w_i),\quad
+ d_i=x_i-y_i,\quad w_{i+1}=w_i-\lambda d_i .
+\end{equation}
+At unit relaxation this reads
+\begin{equation}\label{II:iter}
+ x_i=\prox_{\gamma f}(w_i),\quad y_i=\prox_{\gamma r}(2x_i-w_i),\quad
+ d_i=x_i-y_i,\quad w_{i+1}=w_i-d_i .
+\end{equation}
+Assume the set $\Fix$ of states with $d=0$ is nonempty and put
+$D=\dist(w_1,\Fix)$, $c_N=1+(N-1)\lambda$ and $\theta=\gamma/\beta$.
+Evaluation $N$ follows $N-1$ updates; the $N$th update has length
+$\lambda\N{d_N}$. The bound under study is
+\begin{equation}\label{I:goal}
+                       c_N^2\N{d_N}^2\le D^2 .
+\end{equation}
+For given $(\theta,\lambda)$ and $N$ let $B_N(\theta,\lambda)$ be the supremum of
+$c_N^2\N{d_N}^2/D^2$ over all such instances with $D>0$ and all Hilbert
+spaces. Define the \emph{safe region}
+\[
+ \mathcal S=\{(\theta,\lambda):\ B_N(\theta,\lambda)\le1\ \text{for every }N\ge1\}.
+\]
+Write $\lambda_N(\theta)$ for the supremum of the $\lambda$ with $B_N(\theta,\lambda')\le1$
+for all $\lambda'\le\lambda$, and $\theta_N=\sup\{\theta:B_N(\theta,1)\le1\}$.
+Let
+\begin{equation}\label{I:F}
+ F(L)=5L^9+5L^8-38L^7+10L^6+49L^5-103L^4+336L^3-232L^2-144L+16 .
+\end{equation}
+
+\begin{theorem}[Relaxation endpoint]\label{I:main}
+Let $\ls$ be the unique zero of $F$ in
+\[1.3966414523312319<\ls<1.3966414523312320;\]
+it is algebraic of degree nine
+with minimal polynomial $F/5$. The inequality \eqref{I:goal} holds for all
+admissible data with $0<\gamma\le\beta$ and all $N\ge1$ precisely when
+$0<\lambda\le\ls$. For every $\lambda>\ls$ it fails at $N=2$ for some data in
+$\R^3$ with $\gamma=\beta=1$. For every $N\ge3$ it holds throughout
+$0<\lambda\le7/5$, and for $N=1$ at every $\lambda>0$. Equality is attainable
+for each stated valid choice of $N,\lambda,\gamma,\beta$ and any prescribed $D>0$.
+\end{theorem}
+
+\begin{theorem}[Proximal-parameter endpoint at unit relaxation, computer-assisted]\label{II:thm}
+Let $\lambda=1$. The bound $N\N{d_N}\le D$ holds for every instance and every
+$N\ge1$ exactly when $0<\theta\le\theta_*$. It is attained at every such $\theta$
+and $N$. The algebraic number $\theta_*$ defined in Section~\ref{II:root} satisfies
+\[
+\color{teal}
+ 2.838388204771799191305150785606 < \theta_* <
+ 2.838388204771799191305150785607 .
+\]
+One has $\theta_6=\theta_*$ and $\theta_N\ge71/25$ for every $N\ne6$.
+For each real $\theta>\theta_*$ there is a violation at $N=6$ in $\R^5$.
+The individual thresholds through $N=20$ satisfy Table~\ref{II:table}.
+\end{theorem}
+
+Because the normalized function classes grow with $\theta$
+(Section~\ref{I:sec:lists}), $B_N(\theta,\lambda)$ is nondecreasing in $\theta$.
+Combining this with the two theorems and the proximal-point example gives
+the following description of what is certain about $\mathcal S$.
+
+\begin{corollary}[What is known about the safe region]\label{cor:region}
+\leavevmode
+\begin{enumerate}\itemsep2pt
+\item If $(\theta,\lambda)\in\mathcal S$ and $0<\theta'\le\theta$, then $(\theta',\lambda)\in\mathcal S$.
+\item $(0,1]\times(0,\ls]\subset\mathcal S$, while $(1,\lambda)\notin\mathcal S$ for every $\lambda>\ls$.
+\item $(\theta,1)\in\mathcal S$ if and only if $\theta\le\theta_*$.
+\item $\mathcal S\subset\{\lambda\le\sqrt2\}$: for $\lambda>\sqrt2$ the bound fails at $N=2$ already with $f=0$.
+\item For $\theta\le1$ and every $N\ge3$, $B_N(\theta,\lambda)\le1$ for $\lambda\le7/5$; for $\lambda=1$ and every $N\ne6$, $B_N(\theta,1)\le1$ for $\theta\le71/25$.
+\end{enumerate}
+Thus $(1,\ls)$ and $(\theta_*,1)$ lie on the boundary of $\mathcal S$.
+The rest of the boundary is not determined here.
+\end{corollary}
+\begin{proof}
+Item 1 is the nesting of the normalized classes (Section~\ref{I:sec:lists}).
+Item 2 is Theorem~\ref{I:main} together with item 1. Item 3 is
+Theorem~\ref{II:thm}. For item 4 take $f=0$, $r$ the indicator of $\{0\}$ and
+$w_1=e_1$; then $d_1=e_1$, $w_2=(1-\lambda)e_1$, $d_2=w_2$ and
+$c_2^2\N{d_2}^2/D^2=(1+\lambda)^2(1-\lambda)^2=(\lambda^2-1)^2>1$ when
+$\lambda>\sqrt2$. Item 5 restates the margins in the two theorems.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_region.pdf}
+\caption{The $(\theta,\lambda)$ plane, $\theta=\gamma/\beta$. Proved facts are
+drawn in black: the safe rectangle $\theta\le1$, $\lambda\le\ls$ (shaded grey),
+the safe segment $\lambda=1$, $\theta\le\theta_*$, the two exact boundary points
+(black dots), and the line $\lambda=\sqrt2$ above which the bound always fails.
+Coloured curves are \emph{numerical} estimates of the per-horizon thresholds
+$\lambda_N(\theta)$, $N=2,\dots,7$, from performance estimation
+(Section~\ref{sec:numerics}), drawn below $\lambda=1.45$; the lowest curve at each
+$\theta\le3$ is the numerical boundary of the safe region among horizons $N\le10$,
+and its colour shows the deciding horizon.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Status of each claim}
+Table~\ref{tab:claims} lists what is proved and how. ``Computer-assisted''
+means that a finite number of exact rational or integer calculations, supplied
+with the paper and replayed by short programs, complete an argument whose
+reduction to those calculations is given in the text. ``Numerical'' means
+evidence from floating-point optimization that is not a proof.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Claim & Status & Where\\ \midrule
+Bound for all $N$ and all $\gamma\le\beta$ iff $\lambda\le\ls$; $\ls$ has degree nine & Proved, computer-assisted & Thm~\ref{I:main}, Part I\\
+Identity proving $N=2$ up to $\ls$ & Proved (explicit identity) & Sec.~\ref{I:sec:two}\\
+Violations for every $\lambda>\ls$ ($N=2$, $\R^3$) & Proved & Sec.~\ref{I:sec:lower}\\
+All $N\ge3$ safe through $7/5$ when $\gamma\le\beta$ & Proved, computer-assisted & Secs.~\ref{I:sec:local}--\ref{I:sec:small}\\
+Bound for all $N$ iff $\theta\le\theta_*$ at $\lambda=1$; $\theta_6=\theta_*$ & Proved, computer-assisted & Thm~\ref{II:thm}, Part II\\
+Enclosures of $\theta_N$, $N\le20$; $\theta_N\ge71/25$ for $N\ne6$ & Proved, computer-assisted & Table~\ref{II:table}, Secs.~\ref{II:root}, \ref{II:blocks}\\
+Violations for every $\theta>\theta_*$ ($N=6$, $\R^5$); rational example at $2.83839$ & Proved & Secs.~\ref{II:above}--\ref{II:example}\\
+$\theta_*$ is algebraic & Proved & Lemma~\ref{II:box}\\
+No integer polynomial of small degree and height vanishes at $\theta_*$ & Numerical & Sec.~\ref{sec:degree}\\
+Shape of $\mathcal S$ between the two points; deciding horizon moves from 2 to 6 & Numerical ($N\le10$) & Sec.~\ref{sec:map}\\
+Size of the worst-case excess beyond the thresholds & Numerical & Sec.~\ref{sec:excess}\\
+\bottomrule
+\end{tabularx}
+\caption{Claims and their status. Nothing in this paper has been formalized in a proof assistant or peer reviewed.}\label{tab:claims}
+\end{table}
+
+\subsection{What the results mean, and what they do not}
+\lead{For users.} Inside $\mathcal S$ the smooth term costs nothing relative
+to the proximal point method. To guarantee $\N{d_N}\le\varepsilon$ it suffices
+that $N\ge1+(D/\varepsilon-1)/\lambda$. Because the relaxed state map is
+averaged for $0<\lambda<2$, the step lengths $\lambda\N{d_i}$ are
+nonincreasing~\cite{BCbook}, so the bound for the $N$th step also bounds every
+later step. Within the proved part of $\mathcal S$ both larger relaxation and
+larger $\gamma$ leave this guarantee intact. Two cautions apply. First, $D$ is
+the distance to the fixed set of the state map, which moves with $\gamma$, so
+$\theta_*$ is the largest ratio for which this exact constant holds, not a
+recommended stepsize (compare the tuning results of~\cite{GB,RTBG}). Second,
+the common ADMM overrelaxation defaults $1.5$--$1.8$ lie above $\ls$ and above
+$\sqrt2$, so the exact proximal-point constant is not available there; this
+says nothing about typical performance, and applying the statement to ADMM
+requires the corresponding dual term to be smooth.
+
+\lead{Beyond the thresholds.} Failure of this guarantee is not divergence:
+relaxed Douglas--Rachford converges for $0<\lambda<2$ and every $\gamma>0$
+\cite{LM,EB}. Section~\ref{sec:excess} shows numerically that the worst-case
+excess grows from zero at the thresholds and stays below $10^{-3}$ over
+$\lambda\le1.40$ at $\theta=1$ and over $\theta\le2.9$ at $\lambda=1$. Whether the
+order $1/N$ survives with a constant above one is not addressed.
+
+\lead{For theory.} The two endpoints show that a uniform-in-horizon sharp
+constant can be decided by one short horizon, a different one along different
+directions in parameter space, and that horizon-by-horizon thresholds are
+not monotone (Table~\ref{II:table}). The relaxation endpoint is explained by a
+single sum-of-squares identity whose last coefficient vanishes exactly at
+$\ls$ (equation~\eqref{I:square}); the stepsize endpoint is a nondegenerate
+complementary pair of a primal Gram matrix of rank four and a dual matrix of
+rank eight. The lifting argument of Proposition~\ref{II:lifting}, which turns
+strictly feasible reduced performance-estimation data into actual functions,
+may be useful elsewhere.
+
+\subsection{Relation to earlier work}
+This paper extends the release~\cite{EPsmooth} (17 December 2026), which is
+unchanged and whose results we reuse: its local identity for one update
+\cite[Section~4]{EPsmooth} and its certificate through unit relaxation
+\cite[Sections~4--5]{EPsmooth}, reproduced in Section~\ref{I:sec:small} for
+completeness. New here are the exact endpoint $\ls$ with matching violations,
+which close the interval $(11/10,\,2797/2000)$ left open there; the range
+$7/5$ for $N\ge3$; the whole $\theta$ direction, including $\theta_*$, the
+enclosures of $\theta_N$ and the uniform certificate for $N\ge11$; and the
+numerical map. The earlier numerical estimate $1.3969$ for the one-update
+threshold is superseded by $\ls=1.39664\ldots$; the violation just above
+$\ls$ is too small for the solver tolerance used there. The certified
+stationarity bound of~\cite{EPsmooth}, which converts the residual into
+stationarity through~\cite[Theorem~4.3(ii)]{TP}, is stated there for
+$\gamma\le\beta$ and is not extended here.
+
+For $f=0$ the bound and its extremal example are those of the relaxed
+proximal point method~\cite{Wang}; see also~\cite{Guler,GY20} for the
+unrelaxed case and maximal monotone operators. Davis and Yin proved the
+inverse-square order of the squared residual for standard Douglas--Rachford
+splitting~\cite{DY16,DY}; anchored and
+accelerated schemes reach the order $1/N$ for general nonexpansive maps
+\cite{Lieder,Kim,ParkRyu}. Abbaszadehpeivasti and Zamani~\cite{AZ} conjectured
+the proximal-point constant for splitting with a cocoercive operator; an
+earlier release~\cite{EPdr} showed that it fails for cocoercive operators that
+are not gradients, which is why gradient structure is assumed here. Exact
+worst-case analyses of ADMM by performance estimation appear
+in~\cite{ZAdK}. For a different error measure, the objective value at the last
+proximal point, Liu and Hu~\cite{LH} report a sharp bound together with a
+stepsize threshold; Santamaria~\cite{Santamaria} studies variable relaxation.
+Linear rates and parameter selection under strong convexity are a different
+question~\cite{GB,RTBG}.
+
+\subsection{Organization and notation}
+Part~I (Sections~\ref{I:sec:lists}--\ref{I:sec:small}) proves
+Theorem~\ref{I:main}. Part~II (Sections~\ref{II:horizon}--\ref{II:register})
+proves Theorem~\ref{II:thm}. Section~\ref{sec:numerics} reports the numerical
+exploration and Section~\ref{sec:open} the open questions. A plain-language
+summary closes the paper, and Appendix~\ref{sec:files} lists the certificate
+files of Part~I. The two parts share the setting above; their internal
+symbols are local, as listed in Table~\ref{tab:notation}.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+$\beta$, $\gamma$, $\theta=\gamma/\beta$ & smoothness scale ($\nabla f$ is $1/\beta$-Lipschitz), proximal parameter, their ratio\\
+$\lambda$ & relaxation in \eqref{I:iteration}\\
+$N$, $c_N$ & evaluation index ($N-1$ completed updates), $c_N=1+(N-1)\lambda$\\
+$d_N$, $D$ & residual $x_N-y_N$; distance from $w_1$ to the fixed set\\
+$B_N(\theta,\lambda)$, $\mathcal S$ & worst-case ratio $c_N^2\N{d_N}^2/D^2$; safe region\\
+$\ls$, $\theta_*$ & relaxation endpoint ($\theta\le1$); ratio endpoint ($\lambda=1$)\\
+$\theta_N$, $\lambda_N(\theta)$ & thresholds of a single horizon\\
+$a_i$, $b_i$; $I_{ij}$ & smooth and nonsmooth slopes; interpolation slacks \eqref{I:slack}\\
+\midrule
+Part I only & $s$ parametrizes $\lambda=\ell(s)$; $J,K$ are $2\times2$ multiplier matrices; $\E_k$ is a potential\\
+Part II only & $\sigma=1/\theta$; $G$ a Gram matrix, $q$ projection data, $\mu$ dual multipliers, $S$ the dual matrix\\
+\bottomrule
+\end{tabularx}
+\caption{Notation.}\label{tab:notation}
+\end{table}
+
+\clearpage
+\begin{center}
+{\color{ink}\Large\bfseries Part I. The relaxation endpoint}
+\end{center}
+\noindent Throughout Part~I, $0<\gamma\le\beta$ and $\lambda$ varies.
+Theorem~\ref{I:main} combines four ingredients: a reduction to two lists of
+inequalities (Section~\ref{I:sec:lists}); the algebraic number and an explicit
+identity proving the bound after one update (Sections~\ref{I:sec:root}--\ref{I:sec:two});
+violations for every larger relaxation (Section~\ref{I:sec:lower}); and
+block certificates for all longer runs (Sections~\ref{I:sec:local}--\ref{I:sec:small}).
+
+\lead{Why the shortest run matters.}
+When $f=0$, the sharp proximal point estimate holds through $\sqrt2$
+\cite[Remark 3.1]{Wang}. At $\lambda=7/5$ adding a smooth term
+can already spoil it at evaluation two, yet every subsequent evaluation
+satisfies the estimate. A proof based only on repeating a sharp
+one-update bound would miss this distinction.
+
+\section{From proximal maps to two lists of inequalities}\label{I:sec:lists}
+\lead{The scale of the problem.}
+For $\theta=\gamma/\beta$, the functions $f_0=\gamma f$, $r_0=\gamma r$
+with unit proximal parameter give exactly the same iteration. The gradient
+of $f_0$ is $\theta$-Lipschitz. Conversely, given normalized data with
+$\operatorname{Lip}(\nabla f_0)\le \theta$, choose any $\gamma>0$, take
+$\beta=\gamma/\theta$, and put $f=f_0/\gamma$, $r=r_0/\gamma$.
+Then $\operatorname{Lip}(\nabla f)\le \theta/\gamma=1/\beta$. Thus the normalized
+class gives exactly the union of trajectories and fixed sets at ratio $\theta$.
+These classes are nested. It suffices to prove the bound for $\theta=1$.
+
+For any $w_*\in\Fix$ write $x_*=\prox_{\gamma f}(w_*)=y_*$.
+Optimality gives $a_*=w_*-x_*=\gamma\nabla f(x_*)$ and
+$-a_*\in\gamma\partial r(x_*)$. Translate states by $-w_*$ and both
+proximal points by $-x_*$. The unit-parameter functions become
+\[
+ \tilde f(u)=\gamma[f(x_*+u)-f(x_*)]-\ip{a_*}{u},\qquad
+ \tilde r(u)=\gamma[r(x_*+u)-r(x_*)]+\ip{a_*}{u}.
+\]
+Indeed the two proximal displacements change by $-a_*$ and $+a_*$
+respectively, exactly the two changes of slope. Both functions have
+minimum zero at zero. Drop tildes and prove \eqref{I:goal} with $\N{w_1}$
+in place of $D$. Taking the infimum over the original $w_*$ then includes
+$D=0$ without choosing a nearest fixed point.
+
+\lead{The inequalities.}
+In these coordinates define
+\[
+\begin{aligned}
+ a_i&=\nabla f(x_i)=w_i-x_i, & z_i&=w_i-2a_i, & h_i&=f(x_i)-\tfrac12\N{a_i}^2,\\
+ b_i&=d_i-a_i=z_i-y_i\in\partial r(y_i), & y_i&=w_i-a_i-d_i, & g_i&=r(y_i).
+\end{aligned}
+\]
+For either list $(u_i,V_i,F_i)=(a_i,z_i,h_i)$ or $(b_i,y_i,g_i)$
+adjoin the zero triple at $*$. Write superscripts $h,g$ to distinguish
+the two sets of slacks
+\begin{equation}\label{I:slack}
+             I_{ij}=F_i-F_j-\ip{u_j}{V_i-V_j}\ge0 .
+\end{equation}
+For $g$ this is the subgradient inequality. For $h$ put
+$\phi=f-\ip{a_j}{\cdot}$. Integrating the Lipschitz gradient along
+the segment in direction $-\nabla\phi(x_i)$ gives
+$\phi(x_j)\le\phi(x_i-\nabla\phi(x_i))\le\phi(x_i)-\N{a_i-a_j}^2/2$,
+since $x_j$ minimizes $\phi$. Substitution gives \eqref{I:slack}.
+
+In particular $H_i=I^h_{*i}\ge0$, $G_i=I^g_{*i}\ge0$,
+$h_i=I^h_{i*}\ge0$, $g_i=I^g_{i*}\ge0$. Put $U_i=h_i+g_i$. Adding
+$\ip{a_i}{z_i}=H_i+h_i$ and $\ip{b_i}{y_i}=G_i+g_i$ yields
+\begin{equation}\label{I:pair}
+       \ip{d_i}{w_i}=H_i+G_i+U_i+\N{a_i}^2+\N{d_i}^2.
+\end{equation}
+This proves the $N=1$ case by Cauchy--Schwarz. All subsequent matrix
+identities may be checked on scalar coordinates and summed in an
+orthonormal basis of the finite span of the vectors involved.
+
+\lead{Attainment.}
+On the line let $f=0$, $r(u)=D|u|/(\gamma c_N)$, $w_1=D$.
+The only fixed point is zero. Soft thresholding gives
+$w_i=[1+(N-i)\lambda]D/c_N$ and $d_i=D/c_N$ through $N$.
+This is the relaxed proximal point example of \cite[Lemma 2.3(i) and
+Remark 3.1]{Wang}, with $N-1$ updates and Moreau gradient $d_N/\gamma$.
+The length of the $N$th update in \eqref{I:iteration} is $\lambda\N{d_N}$.
+
+\clearpage
+\section{Exact signs and the algebraic number}\label{I:sec:root}
+All terminating decimals below denote exact rationals. The appendix
+identifies each file used in the proof by its SHA-256 digest.
+
+\begin{lemma}[Coefficient test on closed boxes]\label{I:boxes}
+Let $p$ be a polynomial on a product of intervals with finite left ends
+$a_i$. For each bounded interval $[a_i,b_i]$ of positive length set
+$x_i=(a_i+b_i t_i)/(1+t_i)$ and multiply by $(1+t_i)^{d_i}$, where
+$d_i=\deg_{x_i}p$. On each ray use $x_i=a_i+t_i$. If every coefficient
+of the resulting polynomial is nonnegative, then $p\ge0$ on the closed
+product. For strict positivity it suffices that for each subset $J$ of
+the bounded coordinates, including the empty set, the coefficient with
+powers $d_i$ on $J$ and zero elsewhere be positive.
+\end{lemma}
+\begin{proof}
+Finite $t_i\ge0$ cover the product except the finite right faces.
+The factors cleared are positive there, and the constant term suffices
+for strictness. On a face $x_i=b_i$ for $i\in J$ take the coefficient
+of $\prod_{i\in J}t_i^{d_i}$, leaving the other variables free. Indeed,
+$(a_i+b_it_i)^j(1+t_i)^{d_i-j}$ has leading-degree coefficient $b_i^j$.
+This gives exactly the transformed restriction with the original clearing
+factors on the remaining axes. Its constant term is the one specified.
+Taking $J$ to include all attained finite right ends covers every corner.
+\end{proof}
+Apply the test separately to numerator and denominator, requiring strict
+positivity of the denominator. A polynomial substitution into a box or
+ray proves the same assertion on its image. A union of such images
+suffices if it contains the required domain. We give the coverage
+explicitly in Section~\ref{I:sec:small}, allowing overlaps.
+
+\lead{Parametrization.}
+For $0\le s\le1/3$ let
+\begin{equation}\label{I:P}
+\begin{aligned}
+ \ell(s)&=(1+2s-s^2)/(1+s^2),\\
+ P(s)&=4s^9-14s^8-6s^7-29s^6+16s^5-7s^4-6s^3-7s^2+1 .
+\end{aligned}
+\end{equation}
+We have $\ell'=2(1-2s-s^2)/(1+s^2)^2>0$. For $-P'/s$ with
+the removable value at zero, Lemma~\ref{I:boxes} gives a strict positive
+sign. Set $a=0.32451888812546100$, $b=0.32451888812546101$ and
+write $(l,h)$ for the bracket in Theorem~\ref{I:main}. The exact evaluations
+in \file{root} give
+\[
+ P(a)>0>P(b),\quad 1<l<\ell(a)<\ell(b)<h<7/5,\quad
+ F(l)<0<F(h),\quad F'>0\text{ on }[l,h].
+\]
+Thus $P$ has a unique zero $s_*$ on $[0,1/3]$. For
+$G=(1+s^2)L-(1+2s-s^2)$ the determinant with the two shifts of $P$
+followed by the nine shifts of $G$ in descending powers of $s$
+is $\operatorname{Res}_s(P,G)=256F(L)$, by the matrix in \file{root}.
+Hence $\ell(s_*)=\ls$.
+
+\lead{Degree.}
+Modulo $11$, $F=5f_9$, where
+$f_9=X^9+X^8-X^7+2X^6+X^5-3X^4-X^3+2X^2+2X+1$.
+The file gives $r_0=X$, $r_i=r_{i-1}^{11}\bmod f_9$ through $r_9=X$
+and $Uf_9+V(r_3-X)=1$. Every irreducible factor has degree dividing nine
+since the Frobenius orbit of a root has length equal to its degree
+and the ninth power of Frobenius fixes it. The B\'ezout identity
+excludes degrees dividing three. Thus each factor has degree nine
+and $f_9$ is irreducible. Since $F$ is primitive and retains degree nine
+modulo $11$, the monic minimal polynomial of $\ls$ is $F/5$.
+
+
+\clearpage
+\section{The upper bound after one update}\label{I:sec:two}
+Take $1\le\lambda\le\ls$. Write $\lambda=\ell(s)$ with
+$0\le s\le s_*$ and $c=1+\lambda$. Smaller relaxations are treated
+in Section~\ref{I:sec:small}.
+
+\lead{Multipliers and cancellation.}
+For a two-by-two matrix $M$ with nonpositive off-diagonals and
+nonnegative row sums $r_i$ and column sums $t_i$, either list gives
+\begin{equation}\label{I:flow}
+ \sum_{i\ne j}(-M_{ij}) I_{ji}
+ +\sum_i (r_i I_{*i}+t_i I_{i*})
+ =\sum_{i,j}M_{ij}\ip{u_i}{V_j}\ge0 .
+\end{equation}
+Indeed the coefficient of $F_i$ on the left is
+$\sum_{j\ne i}(M_{ij}-M_{ji})-r_i+t_i=0$.
+The coefficient of $\ip{u_i}{V_i}$ is
+$r_i-\sum_{j\ne i}M_{ij}=M_{ii}$ and that of $\ip{u_i}{V_j}$
+for $i\ne j$ is $M_{ij}$. The star value and vectors vanish.
+We denote the sum on the right by $\mathbf u^\top M\mathbf V$.
+
+Put $D_0=1+s^2$, $D_1=1+2s-s^2$, $D_2=1-2s-s^2$ and
+$\Delta=(1-s)D_0D_1$. Use the matrices
+\begin{equation}\label{I:JK}
+\begin{aligned}
+ q&=\frac{4(1-s)}{D_0},&
+ R&=\frac{4c(2+\lambda-\lambda^2)}{\lambda q},&
+ j&=\frac{2\lambda^2+q-2}{\lambda},\\
+ J&=\begin{pmatrix}2\lambda+R/c&-R\\-j&2c(1-\lambda)+cj\end{pmatrix},&
+ K&=\begin{pmatrix}2c&-q\\-2c&2c+q\end{pmatrix}.
+\end{aligned}
+\end{equation}
+Here are all the weights in \eqref{I:flow}, with $J$ acting on the smooth list
+and $K$ on the nonsmooth list. Each denominator is positive on $[0,1/3]$.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Weight & $J$ & $K$\\ \midrule
+$-M_{12}$ & $4(1+s)^2(3s^2-2s+1)/\Delta$ & $q$\\
+$-M_{21}$ & $4(1-s)(3s^2+2s+1)/(D_0D_1)$ & $2c$\\
+$r_1$ & $4sD_2/[(1-s)D_0]$ & $8s/D_0$\\
+$r_2$ & $4(1-s)/D_0$ & $q$\\
+$t_1$ & $4sD_0/[(1-s)D_1]$ & $0$\\
+$t_2$ & $4(1+s)^2D_2/\Delta$ & $2c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row uses $3s^2-2s+1=3(s-1/3)^2+2/3$. Also $D_2\ge2/9$.
+Thus all the weights are nonnegative. The complete entries and their
+sign tests are given in \file{two}.
+
+\lead{Why this parametrization appears.}
+Set $e=w_1-cd_2$, $v=d_1-d_2$, $A=a_1$, $B=a_2$. To find $q$,
+first set $A=B=0$ and subtract $\mathbf b^\top K\mathbf y$ from
+$\N{w_1}^2-c^2\N{d_2}^2$. Completing the square in $e$ leaves coefficient
+$2-\lambda^2-(q/2-1)^2$ on $\N v^2$. We set it to zero, taking
+$q/2-1=D_2/D_0$ and $\lambda=D_1/D_0$ on the circle of radius $\sqrt2$.
+The choices of $R$ and $j$ remove the remaining mixed products of
+$v$ with the smooth slopes after the first square is removed.
+
+\clearpage
+\lead{The full quadratic identity.}
+Use the scalar parameters
+\[
+ z=\frac{4s}{D_0},\quad h=\frac{2s}{1-s},\quad
+ T=\frac{8(1-s^2-2s^3)}{D_0D_1},\quad
+ m=\frac{(2s^2+s+1)(3s^2-2s+1)}{2(1-s)(1-s^2-2s^3)}.
+\]
+Both $T$ and $\Delta$ are strictly positive. To display the coefficient
+calculation, let $E,V,A_0,B_0,U$ be the five unit rows in the order
+$(e,v,A,B,d_2)$. Set
+\[
+ W=E+cU,\quad \mathsf D=\binom{U+V}{U},\quad \mathsf A=\binom{A_0}{B_0},
+ \quad Z=\binom{W}{W-\lambda(U+V)}-2\mathsf A,\quad Y=Z+\mathsf A-\mathsf D .
+\]
+Here and below a binomial of rows means vertical stacking. With
+$\operatorname{sym}(X)=(X+X^\top)/2$, the remainder matrix is
+\begin{equation}\label{I:gram}
+\begin{aligned}
+ Q&=W^\top W-c^2 U^\top U-
+ \operatorname{sym}\bigl(\mathsf A^\top JZ+(\mathsf D-\mathsf A)^\top KY\bigr)\\
+  &=H^\top\operatorname{diag}\left(1,T,\frac{16P(s)}{\Delta^2T}\right)H,\qquad
+ H=\begin{pmatrix}
+ 1&-z&h&0&0\\0&0&-m&1&0\\0&0&1&0&0
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+For a direct check, subtract the outer product of the first row of $H$.
+Only the $A,B$ block survives. Its lower diagonal entry is $T$,
+its off-diagonal is $-mT$ and its determinant is $16P(s)/\Delta^2$.
+File \file{two} provides every rational entry before and after this
+subtraction and the factor rows in \eqref{I:gram}. In vector notation,
+\begin{equation}\label{I:square}
+\begin{aligned}
+ \N{w_1}^2-c^2\N{d_2}^2
+  ={}&\mathbf a^\top J\mathbf z+\mathbf b^\top K\mathbf y
+     +\N{e-zv+hA}^2\\
+   &+T\N{B-mA}^2+\frac{16P(s)}{\Delta^2T}\N A^2 .
+\end{aligned}
+\end{equation}
+Equations \eqref{I:flow} and \eqref{I:square} prove the bound since $P(s)\ge0$
+through $s_*$. At the endpoint the last coefficient vanishes. To prove
+sharpness of the endpoint one must realize a violation with actual
+proximal maps.
+
+\section{A violation for every larger relaxation}\label{I:sec:lower}
+First let $\ls<\lambda\le2$. In the following definitions freeze
+$m,h,z$ at $s=s_*$. Set
+\begin{equation}\label{I:params}
+ p=\frac{2(1-m)}{\ls},\qquad B=p-1,\qquad
+ E=\frac{2+h-zp}{1+\ls-z}-m,\qquad V=\frac{(B-E)E}{z-\ls}.
+\end{equation}
+The symbols $B,E,V$ in this section denote scalars. Here $B<0<E$,
+$z<\ls$ and $V>0$. These signs are certified on the entire bracket
+$[a,b]$ of Section~\ref{I:sec:root}, with $\ls$ replaced by $\ell(s)$.
+The first two squares of \eqref{I:square} suggest the choices. With
+$f(X)=X_1^2/2$ and initial axial coordinate $2$, an axial residual
+$p$ gives second smooth slope $1-\ls p/2=m$. The axial equation
+$2-(1+\ls)(m+E)-z(p-m-E)+h=0$ then determines $E$.
+
+\clearpage
+\lead{Opening a strict gap.}
+Use the actual relaxation $\lambda$ in
+\[
+\begin{aligned}
+ W&=(B-E)E,\qquad U=\big[(B-E)^2-(\lambda-1)V\big]/\lambda,
+ & C&=E^2-UW/V,
+\end{aligned}
+\]
+\begin{equation}\label{I:gap}
+\begin{aligned}
+ \Gamma(\lambda)={}&(1+\lambda)^2(1-\lambda p/2+E)^2-4\\
+ &-2(1+\lambda)\big[(B-E)^2-(\lambda-1)V+E^2\big]
+ -\lambda^2V-2\lambda W-W^2/V .
+\end{aligned}
+\end{equation}
+To test this quartic, temporarily replace $\ls$ by $\ell(s)$
+throughout \eqref{I:params} and use the corresponding $m,h,z$.
+Holding those parameters fixed when expanding in $\tau$ gives
+\[
+ \Gamma(\ell(s)+\tau)=\sum_{i=0}^4 g_i(s)\tau^i,\qquad
+ g_0(s)=\frac{-2P(s)}{(1-s)^2D_0D_1(1-s^2-2s^3)} .
+\]
+File \file{witness} gives each coefficient and the numerator and
+denominator tests of Lemma~\ref{I:boxes} for $g_1,g_2,g_2+g_3,g_4>0$
+on $[a,b]$. In particular at $s_*$ we have $g_0=0$ and for
+$\tau=\lambda-\ls\in(0,1)$,
+$g_2+\tau g_3=(1-\tau)g_2+\tau(g_2+g_3)>0$.
+Hence $\Gamma(\lambda)>0$.
+
+\lead{Realizing the gap.}
+Let $C_1=-B^2+\lambda(U^2/V+U)+(\lambda-1)(U+V)+BE$.
+Choose $M=1+|C_1|/\lambda+C^2/\Gamma(\lambda)$ so that
+$\lambda M+C_1>0$ and $M>C^2/\Gamma(\lambda)$. With $e_1=(1,0,0)$ take
+\[
+\begin{aligned}
+ v&=(0,\sqrt V,0), & u&=(0,U/\sqrt V,\sqrt M), & Z&=(0,W/\sqrt V,C/\sqrt M),\\
+ m_1&=Be_1+u+v, & m_2&=Ee_1+u, & w_1&=2e_1+(1+\lambda)u+\lambda v+Z .
+\end{aligned}
+\]
+For $\gamma=\beta=1$ take $f(X)=X_1^2/2$ and
+$r(X)=\max\{0,\ip{m_1}{X},\ip{m_2}{X}\}$.
+Zero is fixed. The first proximal map halves the axial coordinate,
+so reflection deletes it. Subtracting the proposed slope $m_i$ from
+each reflection gives successively
+\[
+\begin{aligned}
+ y_1&=-Be_1+\lambda u+(\lambda-1)v+Z,&d_1&=pe_1+u+v,\\
+ y_2&=-Ee_1+Z,&d_2&=(1-\lambda p/2+E)e_1+u .
+\end{aligned}
+\]
+Indeed, $\ip{u}{v}=U$, $\ip{v}{Z}=W$, $\ip{u}{Z}=E^2$, $\N v^2=V$.
+Thus $\ip{m_1-m_2}{y_1}=-(B-E)^2+\lambda U+(\lambda-1)V=0$
+and $\ip{m_1}{y_1}=\lambda M+C_1>0$.
+Both planes vanish at $y_2$. These active slopes certify
+$m_i\in\partial r(y_i)$, proving proximal optimality. Expanding,
+the common term $(1+\lambda)^2\N u^2$ cancels and
+\[
+ (1+\lambda)^2\N{d_2}^2-\N{w_1}^2=\Gamma(\lambda)-C^2/M>0 .
+\]
+Indeed $\N Z^2=W^2/V+C^2/M$ and
+$\lambda U=(B-E)^2-(\lambda-1)V$. Increasing $M$ reduces the last
+cost $C^2/M$ while keeping both plane ties, which allows violations
+arbitrarily close to $\ls$. Since $D\le\N{w_1}$ the gap suffices.
+
+For $\lambda>2$, take $f=0$ and
+$r$ the indicator of $\{0\}$ in $\R^3$, $w_1=e_1$. The squared ratio is
+$(\lambda^2-1)^2>1$ (already for $\lambda>\sqrt2$).
+
+\lead{Rational instance.}
+Instead of \eqref{I:params}, take $\lambda=1.396642$, $B=-0.8813$,
+$p=1+B$, $E=1.3913$, $\sqrt V=3.772$ and $\sqrt M=400$.
+The same plane tests pass. The squared gap exceeds $8\cdot10^{-6}$,
+yet divided by $\N{w_1}^2$ it lies between $9\cdot10^{-12}$ and $10^{-11}$.
+
+
+\clearpage
+\section{One update of a potential}\label{I:sec:local}
+We next prove \eqref{I:goal} for all $N\ge3$ and $1\le\lambda\le7/5$,
+then for every $N\ge2$ and $0<\lambda\le1$. We use the local identity of
+\cite[Section 4]{EPsmooth}. In this and subsequent sections $a=a_k$,
+$b=a_{k+1}-a_k$ and $v=d_{k+1}-d_k$. Thus $b$ denotes a smooth
+increment, distinct from the indexed nonsmooth slopes $b_i$.
+Set $T_i=(i-1)\lambda$ and
+\begin{equation}\label{I:energy}
+ \E_i=\N{w_i}^2+2T_i U_i+(T_i^2+2T_i)\N{d_i}^2.
+\end{equation}
+Then $\E_1=\N{w_1}^2$. By \eqref{I:pair} the terminal identity is
+\begin{equation}\label{I:terminal}
+ \E_N-c_N^2\N{d_N}^2
+  =\N{w_N-d_N}^2+2\N{a_N}^2+2H_N+2G_N+2c_N(h_N+g_N).
+\end{equation}
+Indeed the left side is $\N{w_N}^2-\N{d_N}^2+2T_NU_N$.
+Every term on the right is nonnegative. The task is to bound
+$\E_N$ or the terminal residual directly by $\E_1$.
+
+At update $k$ put $S=k\lambda$, $p=2k(S-\lambda)$,
+$q=2k(S+1-\lambda)$. Write $I^+=I_{k+1,k}$ and $I^-=I_{k,k+1}$,
+with subscripts $h,g$ specifying the list. Define
+\begin{equation}\label{I:Q}
+\begin{aligned}
+ Q_k(a,b,v)={}&2\lambda\N a^2+2S\ip{a}{b-v}+2k(S-1)\N b^2\\
+ &+k[S(2-\lambda)+2(1-\lambda)]\N v^2 .
+\end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{I:local}
+\begin{aligned}
+ \E_k-\E_{k+1}={}&2\lambda(H_k+G_k)
+       +pI_h^++(p+2S)I_h^-\\
+       &+qI_g^++(q+2S)I_g^-+Q_k(a,b,v).
+\end{aligned}
+\end{equation}
+
+\lead{Derivation.}
+Let $d=d_k$, $\delta$ denote the forward difference and $T_k=S-\lambda$.
+Subtract the two star terms from the energy difference. Using
+$w_{k+1}=w_k-\lambda d$ and \eqref{I:pair} leaves
+\[
+ -2S\delta U+2\lambda\N a^2-2S\lambda\N d^2
+      -S(S+2)\big(2\ip{d}{v}+\N v^2\big).
+\]
+The four adjacent terms in \eqref{I:local} sum to
+\[
+ -2S\delta U+\ip{2Sa+(p+2S)b}{\delta z}
+          +\ip{2S(d-a)+(q+2S)(v-b)}{\delta y}.
+\]
+Insert $\delta z=-\lambda d-2b$, $\delta y=-\lambda d-b-v$ and
+$p+2S=2kS$, $q+2S=2k(S+1)$. Subtraction cancels $d$ and all
+function values. In the order $\N a^2,\ip a b,\ip a v,\N b^2,\ip b v,\N v^2$
+the remaining coefficients are
+\[
+ 2\lambda,\quad 2S,\quad -2S,\quad 2k(S-1),\quad 0,\quad
+             2k(S+1)-S(S+2).
+\]
+These give \eqref{I:Q}. File \file{local} records the coefficient table
+for the energy difference and each group of slacks, including the two
+transfers below.
+
+\lead{Why use blocks?}
+At $k=1$ and $\lambda=7/5$ the scalar form satisfies
+$Q_1(1/2,0,1)=1/25-7/10=-33/50$.
+Thus the remainder alone cannot prove descent on unrestricted vectors.
+To exploit more of the relations between evaluations, we change the
+weights on the interpolation inequalities and test successive updates
+together.
+
+\clearpage
+\section{Changing the interpolation weights}\label{I:sec:changes}
+In \eqref{I:local} we add a linear combination of slacks to the weighted sum
+and subtract that same expression from the remainder. The individual
+changes may be negative. We test the combined weight on each oriented
+inequality \eqref{I:slack}.
+
+\lead{Transfer between star terms.}
+Take $j=0$ for the smooth list and $j=1$ for the nonsmooth list.
+Let $\omega=1+(N-k)\lambda$, $e_k=w_k-\omega d_k$ and let $A_k$
+be a scalar. The change to the slack sum is
+\begin{equation}\label{I:transfer}
+ A_k\big[\lambda(I_{*,k+1}-I_{*,k})
+       +(\omega-j)I^++(\omega-j-\lambda)I^-\big].
+\end{equation}
+Expand the bracket in the list notation of Section~\ref{I:sec:lists}.
+The star difference is
+\[
+ -\delta F+\ip{\delta u}{V_k}+\ip{u_{k+1}}{\delta V}.
+\]
+The two adjacent terms together contribute
+\[
+ \lambda\delta F+\ip{(\omega-j-\lambda)u_{k+1}-(\omega-j)u_k}{\delta V}.
+\]
+Thus the bracket is $\ip{\delta u}{\lambda V_k+(\omega-j)\delta V}$.
+Its negative, multiplied by $A_k$, gives the following change to the
+\emph{remainder}
+\begin{equation}\label{I:move}
+ \begin{cases}
+ A_k\ip{b}{2\lambda a+2\omega b-\lambda e_k},&j=0,\\
+ A_k\ip{v-b}{\lambda a+(\omega-1)(b+v)-\lambda e_k},&j=1 .
+ \end{cases}
+\end{equation}
+We will also use $e_{k+1}=e_k-(\omega-\lambda)v$.
+
+\lead{Three consecutive evaluations.}
+Write $b,v$ for the increments at $i$ and $b_+,v_+$ for those at $i+1$.
+Take $(j,l)=(i,i+2)$ in the forward direction and $(i+2,i)$ in the
+backward direction. With coefficient $A$ add to the slack sum
+\begin{equation}\label{I:triple}
+\begin{aligned}
+ &A\big[I_{l,j}-2I_{i+1,j}-I_{j,i+1}-I_{l,i+1}\big]\\
+ &\qquad=A\ip{u_{i+1}-u_j}{V_i-2V_{i+1}+V_{i+2}} .
+\end{aligned}
+\end{equation}
+Indeed the value part is
+$F_l-F_j-2(F_{i+1}-F_j)-(F_j-F_{i+1})-(F_l-F_{i+1})=0$.
+The second differences of the points are $-D_h,-D_g$, where
+\[
+ D_h=\lambda v+2(b_+-b),\qquad D_g=\lambda v+v_+-v+b_+-b .
+\]
+Consequently the additions to the \emph{remainder} in all four cases are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+List & Forward & Backward\\ \midrule
+Smooth & $A\ip{b}{D_h}$ & $-A\ip{b_+}{D_h}$\\
+Nonsmooth & $A\ip{v-b}{D_g}$ & $-A\ip{v_+-b_+}{D_g}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the forward nonsmooth change to the remainder has a
+positive sign. Its mixed products will control the residual increments
+across successive updates.
+
+
+\clearpage
+\section{Starting blocks for longer runs}\label{I:sec:blocks}
+Throughout this section and the next take $1\le\lambda\le7/5$ and
+$n=N-1\ge2$. For $n=2,3$ take $m=n$ and include \eqref{I:terminal}
+in the sum of \eqref{I:local}. For $n\ge4$ take $m=4$ if $n$ is even and
+$m=5$ otherwise, stopping at $\E_{m+1}$. The differences to certify are
+\[
+ \begin{cases}
+ \N{w_1}^2-c_N^2\N{d_N}^2,&m=2,3,\\
+ \N{w_1}^2-\E_{m+1},&m=4,5 .
+ \end{cases}
+\]
+Use the following coefficients in increasing order of starting index.
+Columns $H,G$ give $A_k$ in \eqref{I:transfer} for the smooth and
+nonsmooth lists, respectively. Column $y$ gives forward nonsmooth
+triples, $X,Y$ backward smooth and nonsmooth triples in \eqref{I:triple}.
+Dashes and all omitted changes mean zero.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+% BEGIN BLOCK INPUT
+$m$ &$H$ &$G$ &$y$ &$X$ &$Y$\\ \midrule
+2 &$1/5,11/5$ &$0,1$ &$1$ &$1$ &$0$\\
+3 &$1/8,0,3/2$ &$-1/4,1/4,7/4$ &$3/8,7/2$ &$3/2,0$ &$5/8,0$\\
+4 &--- &--- &$1,2,8$ &$3/2,3/2,4$ &$3/4,0,0$\\
+5 &--- &--- &$1,2,8,12$ &$3/2,3/2,4,0$ &$3/4,0,0,0$\\
+% END BLOCK INPUT
+\bottomrule
+\end{tabular}
+\end{center}
+For example the $m=3$ smooth coefficient on $I_{*,2}$ is
+$2\lambda+\lambda/8$, and the nonsmooth coefficient on $I_{*,1}$ is
+$2\lambda+\lambda/4$. File \file{blocks} gives the entire combined
+list including zero weights on the listed edges. Each weight is affine
+in $\lambda$ and has nonnegative values at $1$ and $7/5$.
+
+\lead{Constructing the matrix.}
+Subtract the weighted slacks \eqref{I:slack} from the indicated difference.
+Write $b^{(i)}=\delta a_i$, $v^{(i)}=\delta d_i$ and substitute
+\[
+ a_i=a_1+\sum_{j<i}b^{(j)},\qquad
+ d_i=d_1+\sum_{j<i}v^{(j)},\qquad
+ w_i=w_1-\lambda\sum_{j<i}d_j .
+\]
+For $m=2,3$ set $w_1=e_N+d_N+\lambda\sum_{j<N}d_j$.
+The function values cancel by \eqref{I:local}, \eqref{I:transfer}
+and \eqref{I:triple}. The transfers depend on states only through $e_k$,
+obtainable from $e_N$ and the $v^{(i)}$ by the recursion after
+\eqref{I:move}. For $m=4,5$ no transfer or terminal term occurs.
+Thus neither $d_1$ nor a free starting state survives.
+
+Order the variables as $(a_1,b^{(1)},\ldots,b^{(m)},v^{(1)},\ldots,v^{(m)})$,
+appending $e_N$ only for $m=2,3$. Let $M(L)$ be half the Hessian of
+the scalar form at $\lambda=L$. The dimensions are $6,8,9,11$.
+The formulas give degree at most two. Put $A=M(1)$, $B=M(6/5)$,
+$C=M(7/5)$ and $D=2B-(A+C)/2$. File \file{blocks} gives the
+polynomial matrices and all twelve $A,D,C$ with strictly positive
+rational elimination pivots in the stated order. Each pivot is the
+first entry $p$ of the current symmetric matrix, after which the
+lower block $R$ is replaced by $R-uu^\top/p$ for first column
+$(p,u^\top)^\top$. Completing squares proves positive definiteness.
+For $\xi=5(L-1)/2$ the quadratic identity
+\[
+                 M(L)=(1-\xi)^2A+2\xi(1-\xi)D+\xi^2 C
+\]
+follows at the three interpolation points and hence identically.
+These coefficients are nonnegative, so the starting differences are nonnegative.
+
+
+\clearpage
+\section{One certificate for every subsequent pair}\label{I:sec:tail}
+Start at any $k\ge5$ and sum two copies of \eqref{I:local}.
+Use no transfers. Add one forward nonsmooth triple with weight $k^2$.
+It deducts $2k^2$ from $q_k$, $k^2$ from $q_k+2k\lambda$ and $k^2$
+from $q_{k+1}$, where $q_i=2i[(i-1)\lambda+1]\ge2i^2$.
+Thus every weight is nonnegative. We
+obtain the remainder in the variable order $(a,b,v,b_+,v_+)$
+\begin{equation}\label{I:tail}
+ Q_k(a,b,v)+Q_{k+1}(a+b,b_+,v_+)
+       +k^2\ip{v-b}{\lambda v+v_+-v+b_+-b}.
+\end{equation}
+For fixed vectors the second derivative with respect to $\lambda$ is
+$-2k^2\N v^2-2(k+1)^2\N u^2\le0$. It suffices to prove nonnegativity
+at the two endpoints, since the form dominates its linear interpolant.
+
+\lead{The ten determinants.}
+Let $M$ be the scalar matrix of \eqref{I:tail}, so each mixed coefficient
+is twice the corresponding off-diagonal entry. For the leading $j$ by $j$
+submatrix the following table lists $d$ and the integers $c_i$ such that
+\[
+        \det M_{1:j,1:j}=\frac1d\sum_{i=0}^{2j-2} c_i(k-5)^i .
+\]
+Indented lines continue the same list. Both endpoint matrices as
+polynomials in $k$ and the rational coefficient lists appear in \file{tail}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$\lambda$ & $j$ & $d$ & $c_0,c_1,\dots,c_{2j-2}$\\ \midrule
+% BEGIN MINOR INPUT
+$1$ &1&1&$4$\\
+&2&1&$219,98,11$\\
+&3&1&$4050,3420,1082,152,8$\\
+&4&4&$429900,523460,265021,71400,10794,868,29$\\
+&5&4&$10580400,16406760,11093256,4271014,1023963,$\\
+&&&\quad $156508,14890,806,19$\\ \midrule
+$7/5$ &1&5&$28$\\
+&2&25&$9891,4354,483$\\
+&3&625&$4416300,3886540,1281826,187824,10318$\\
+&4&12500&$3980566100,5015961580,2622565057,728362712,$\\
+&&&\quad $113340682,9369836,321489$\\
+&5&312500&$1028028195600,1743994383880,1285072734232,$\\
+&&&\quad $537502983346,139646011743,23085604612,$\\
+&&&\quad $2372237938,138571314,3523639$\\
+% END MINOR INPUT
+\bottomrule
+\end{tabular}
+\end{center}
+Each polynomial has positive constant term and positive remaining
+coefficients. Sylvester's criterion therefore proves positive definiteness
+for $k\ge5$ at both endpoints. By concavity and the nonnegative slacks,
+$\E_k\ge\E_{k+2}$ over the full interval.
+
+\lead{Joining the blocks.}
+For $n=N-1=2,3$ the starting block already includes the terminal
+estimate. For even $n\ge4$ take $m=4$, for odd $n\ge5$ take $m=5$.
+There are $(n-m)/2$ pairs, starting at $m+1$ when this count is
+positive. The first index is then $5$ or $6$. Telescoping reaches
+$\E_N$ even when the pair count is zero. Equation~\eqref{I:terminal}
+completes the proof for $N\ge3$ and $1\le\lambda\le7/5$.
+
+\clearpage
+\section{The range through unit relaxation}\label{I:sec:small}
+For completeness we give the certificate for $0<\lambda\le1$ from
+\cite[Sections 4--5]{EPsmooth}. Let $N\ge2$, $c=c_N$, $1\le k<N$,
+$S=k\lambda$, $w=1+(N-k)\lambda$, $w'=w-\lambda$.
+Here $w$ without a subscript is scalar. Write $e_k=w_k-wd_k$, and set
+\[
+\begin{aligned}
+ \kappa&=1-7\lambda/10,& \eta&=7/10-13\lambda/20,&\alpha&=1-7\lambda/20,\\
+ B&=S+\alpha,&\zeta_k&=2S/(Bc),&
+ \varepsilon_k&=\kappa(1/w-1/c).
+\end{aligned}
+\]
+Set $\zeta_0=0$, $e_N=w_N-d_N$, $\varepsilon_N=\kappa(1-1/c)$.
+Use the modified potential
+\begin{equation}\label{I:modified}
+ \mathcal V_k=\E_k+\eta T_k\N{a_k}^2-\varepsilon_k\N{e_k}^2
+                         +\zeta_{k-1}H_k .
+\end{equation}
+At $k=1$ all corrections vanish. At $N$ the coefficient of $\N{e_N}^2$
+in \eqref{I:terminal} becomes $1-\varepsilon_N>0$ and the other
+corrections are nonnegative, since $\eta\ge1/20$ and $\zeta_{N-1}>0$.
+
+\lead{A single smooth transfer.}
+Use $A_k=\zeta_k/\lambda$ and $j=0$ in \eqref{I:transfer}.
+The term $\zeta_k H_{k+1}$ cancels the corresponding subtraction
+from $\mathcal V_{k+1}$. The coefficient of $H_k$ becomes
+$2\lambda-\zeta_k+\zeta_{k-1}\ge0$ because
+\[
+ \zeta_k-\zeta_{k-1}
+   =\frac{2\lambda\alpha}{c(S+\alpha)(S-\lambda+\alpha)}
+   \le2\lambda .
+\]
+Here $S+\alpha\ge1$, $S-\lambda+\alpha\ge\alpha>0$ and $c\ge1$.
+The coefficient of $G_k$ stays $2\lambda$, and the two smooth adjacent
+weights increase by $A_kw$ and $A_kw'$. The remaining weights from
+\eqref{I:local} are nonnegative. The remainder is
+\begin{equation}\label{I:smallrem}
+\begin{aligned}
+ &Q_k(a,b,v)+\zeta_k\ip b{2a+2wb/\lambda-e_k}
+      +\eta\big[(S-\lambda)\N a^2-S\N{a+b}^2\big]\\
+ &\hspace{18mm}+\varepsilon_{k+1}\N{e_k-w'v}^2-\varepsilon_k\N{e_k}^2 .
+\end{aligned}
+\end{equation}
+
+\lead{Two squares.}
+Write $q=2-\eta$, $\rho=S(1-\eta)+\zeta_k$,
+$K=\kappa\lambda/(ww')$ and $R=(1-\eta)Bc+2$.
+Both $K$ and $q\lambda$ are strictly positive. Completing squares in
+$e_k$ and $a$ gives \eqref{I:smallrem} as
+\begin{equation}\label{I:schur}
+\begin{aligned}
+ &K\left\lVert e_k-\frac{\zeta_k b/2+\kappa Sv/c}{K}\right\rVert^2
+   +q\lambda\left\lVert a-\frac{Sv-\rho b}{q\lambda}\right\rVert^2\\
+ &\quad+\frac1{\lambda}\left(
+ \frac{n_1\N b^2}{\kappa qB^2c^2}+
+ \frac{2n_{12}\ip b v}{qBc^2}+
+ \frac{n_2\N v^2}{qc^2}\right).
+\end{aligned}
+\end{equation}
+For example $\varepsilon_{k+1}-\varepsilon_k=K$ and
+$\varepsilon_{k+1}w'=\kappa S/c$ since $c=S+w'$.
+These give the first square. The terms linear in $a$ are
+$2\ip a{\rho b-Sv}$, giving the second. The numerators of the
+remaining form are specified on the next page.
+
+\clearpage
+\lead{The two pivots.}
+Expanding \eqref{I:schur} with $c=S+w'$ gives
+\begin{equation}\label{I:numerators}
+\begin{aligned}
+ n_1={}&\kappa qB^2c^2[2S(S-1)-\lambda\eta S]+4\kappa qSwBc
+       -qS^2ww'-\kappa S^2R^2,\\
+ n_2={}&qc^2[S^2(2-\lambda)+2S(1-\lambda)]
+        +\kappa q\lambda Sw'c-\kappa qS^2ww'-S^2c^2,\\
+ n_{12}={}&S^2(Rc-qww').
+\end{aligned}
+\end{equation}
+The bottom diagonal and determinant of the matrix inside the parentheses
+in \eqref{I:schur} have signs given by $n_2$ and $n_1n_2-\kappa n_{12}^2$.
+Set $z=w'-1=(N-k-1)\lambda\ge0$, so $c=S+z+1$,
+$w=z+1+\lambda$. Both $n_1$ and $n_2$ are divisible by $S$.
+The two polynomials to test, in variables $(\lambda,S,z)$, are
+\[
+          P_1=n_2/S,\qquad P_2=(n_1n_2-\kappa n_{12}^2)/S^2 .
+\]
+This division is exact before evaluating at any boundary point.
+The original problem has $S>0$.
+
+\lead{Closed-domain coverage.}
+Use the following boxes with $z\in[0,\infty)$ throughout. The final two
+columns count the nonzero transformed coefficients.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}clllrr@{}}
+\toprule
+Box & Substitution & $\lambda$ & $u$ & $P_1$ & $P_2$\\ \midrule
+1 & $S=\lambda$ & $[0,1]$ & absent &18&65\\
+2 & $S=2\lambda+u$ & $[0,1/2]$ & $[0,1/2]$ &72&630\\
+3 & $S=2\lambda+u$ & $[0,1/2]$ & $[1/2,\infty)$ &54&490\\
+4 & $S=2\lambda+u$ & $[1/2,1]$ & $[0,\infty)$ &54&490\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=1$ the first row applies. For $k\ge2$ put
+$u=(k-2)\lambda\ge0$. If $\lambda\le1/2$, split at $u=1/2$,
+and otherwise use row four. This covers every allowed $(k,N,\lambda)$,
+including the last update $z=0$. Allowing independent $u,z$ fills
+a larger closed semialgebraic domain. No limit in the integer $k$ is used.
+
+File \file{base} gives $P_1,P_2$, the eight complete transformed
+polynomials and all face tests. Apply Lemma~\ref{I:boxes} after the
+indicated substitutions. For instance for $P_2$ in row two the degrees
+in $(\lambda,u,z)$ are $(13,8,4)$. The required powers are
+$(0,0,0),(13,0,0),(0,8,0),(13,8,0)$. The corresponding coefficients in that order are
+\[
+ \frac{169}{25},\qquad \frac{15600962637}{327680000},\qquad
+ \frac{112567}{25600},\qquad \frac{106320507267}{209715200}.
+\]
+The last value tests $\lambda=u=1/2$ simultaneously with $z=0$.
+All the required face coefficients in the other tests are also strictly positive.
+Every other coefficient is nonnegative. Thus both pivots are positive,
+which proves $\mathcal V_k\ge\mathcal V_{k+1}$.
+
+\begin{proof}[Conclusion of Theorem~\ref{I:main}]
+Telescoping \eqref{I:modified} gives \eqref{I:goal} through unit relaxation.
+Above one, Section~\ref{I:sec:two} covers $N=2$ through $\ls$, and
+Sections~\ref{I:sec:blocks}--\ref{I:sec:tail} cover $N\ge3$ through $7/5>\ls$.
+Section~\ref{I:sec:lists} handles $N=1$, the infimum over fixed states and
+attainment. Section~\ref{I:sec:lower} rules out each larger uniform endpoint.
+\end{proof}
+
+
+\clearpage
+\begin{center}
+{\color{ink}\Large\bfseries Part II. The proximal-parameter endpoint at unit relaxation}
+\end{center}
+\noindent Throughout Part~II, $\lambda=1$, so $c_N=N$ and the iteration is
+\eqref{II:iter}, and $\gamma=\theta\beta$ with $\theta>0$ arbitrary. We write
+$\sigma=1/\theta$ after normalization and $\theta_*=1/\sigma_*$. Part~II is
+self-contained apart from the block technique of Part~I, which it adapts in
+Sections~\ref{II:uniform}--\ref{II:blocks}.
+
+\section{The horizon that determines the bound}\label{II:horizon}
+The first two residuals allow arbitrarily large parameters. Among the
+next four, each successive residual imposes a tighter restriction.
+The turn at six is small but decisive. For example, $\theta=2.84$ works at
+every horizon except six, whereas $\theta=2.8$ works at every horizon.
+\begin{table}[ht]
+\centering
+\begin{minipage}[c]{.47\linewidth}
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$N$ & Lower & Upper\\
+\midrule
+$1,2$ & $+\infty$ & $+\infty$\\
+3 & 6.34784781 & 6.34784791\\
+4 & 3.64291395 & 3.64291405\\
+5 & 2.97653232 & 2.97653242\\
+\color{rust}\bfseries 6 & \color{rust}2.83838820 & \color{rust}2.83838821\\
+7 & 2.88638993 & 2.88639003\\
+8 & 3.01614705 & 3.01614715\\
+9 & 3.18492401 & 3.18492411\\
+10 & 3.37140121 & 3.37140131\\
+11 & 3.56544620 & 3.56544630\\
+12 & 3.76544767 & 3.76544777\\
+13 & 3.96843395 & 3.96843405\\
+14 & 4.16728439 & 4.16728449\\
+15 & 4.35824028 & 4.35824038\\
+16 & 4.54225023 & 4.54225033\\
+17 & 4.71949928 & 4.71949938\\
+18 & 4.89024184 & 4.89024194\\
+19 & 5.05703316 & 5.05703326\\
+20 & 5.22078279 & 5.22078289\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=3.8mm,y=16mm,font=\small]
+\foreach \t in {3,4,5,6}{
+ \draw[ink!18] (3,\t)--(20,\t);
+ \node[left,ink] at (3,\t) {\t};}
+\node[left,ink] at (3,6.47) {$\theta_N$};
+\draw[ink!65] (3,2.55)--(20,2.55);
+\foreach \n in {3,6,9,12,15,18,20}{
+ \draw[ink!65] (\n,2.55)--(\n,2.49) node[below,ink]{\n};}
+\node[ink] at (11.5,1.95) {Residual index $N$};
+\draw[teal,thick] plot[mark=*,mark size=1.65pt] coordinates {
+ (3,6.34785) (4,3.64291) (5,2.97653) (6,2.83839) (7,2.88639)
+ (8,3.01615) (9,3.18492) (10,3.37140) (11,3.56545) (12,3.76545)
+ (13,3.96843) (14,4.16728) (15,4.35824) (16,4.54225) (17,4.71950)
+ (18,4.89024) (19,5.05703) (20,5.22078)};
+\fill[rust] (6,2.83839) circle (2.5pt);
+\draw[rust] (6,2.83839)--(6,4.24) node[above right] {$\theta_6=\theta_*$};
+\end{tikzpicture}
+
+\small\raggedright
+The dots show the finite enclosures at plotting precision.
+Lines join consecutive integers. No pattern of growth beyond the
+table is needed.
+\end{minipage}
+\caption{Certified enclosures for $\theta_N$. In each finite row the lower
+endpoint is admissible and the upper endpoint strictly exceeds $\theta_N$.
+Theorem~\ref{II:thm} gives a narrower interval for $\theta_6$.}\label{II:table}
+\end{table}
+
+\lead{Why a finite calculation can suffice.}
+The first part of the proof removes the direction of an equality
+trajectory. This leaves a finite collection of scalar products.
+A weighted sum of interpolation inequalities gives a lower test for
+$\theta_N$. Conversely, strict data passing an upper test lift to a pair of
+convex functions. At six a single polynomial solution supplies both a lower certificate and the data for the upper test. A perturbation then gives the strict inequalities needed
+to realize a counterexample.
+
+\lead{Why a long table cannot suffice.}
+Even exact values through twenty would leave the possibility of a
+smaller threshold later. We prove a separate estimate at $71/25$.
+Six possible starting blocks put the iteration at the right index
+modulo six. From there the same polynomial certificate bounds the
+change of a potential over any six consecutive updates.
+
+\clearpage
+\section{Normalization and interpolation}\label{II:interp}
+Multiply both functions by $\gamma$ and take unit proximal parameter.
+The gradient bound becomes $\theta$, so write $\sigma=1/\theta$. Conversely, dividing
+by $\gamma$ recovers the original setting. The normalized classes are
+nested as $\theta$ increases, with the same iteration and fixed points on
+each common instance. Thus $B_N(\theta,1)$ is nondecreasing.
+
+For a fixed state $w_*$ the two shadows coincide at $x_*$. With
+$a_*=w_*-x_*$, optimality gives $\nabla f(x_*)=a_*$ and
+$-a_*\in\partial r(x_*)$ for the normalized functions. Replace them by
+\[
+ f(x+x_*)-f(x_*)-\ip{a_*}{x},\qquad
+ r(x+x_*)-r(x_*)+\ip{a_*}{x}.
+\]
+Translate states by $-w_*$ and both shadows by $-x_*$. The two proximal
+optimality conditions still hold, since the first slope changes by
+$-a_*$ and the second by $a_*$. The residual is unchanged. Both
+functions now have minimum value zero at zero. We use these coordinates
+and take the infimum over $w_*$ at the end, also covering $D=0$.
+
+\lead{The two lists.} In these coordinates put
+\begin{align*}
+ a_i&=w_i-x_i=\nabla f(x_i), & b_i&=d_i-a_i\in\partial r(y_i),\\
+ z_i&=w_i-(1+\sigma)a_i, & y_i&=w_i-a_i-d_i,\\
+ h_i&=f(x_i)-\sigma\N{a_i}^2/2, & g_i&=r(y_i).
+\end{align*}
+Use $(u,V,\phi)=(a,z,h)$ and $(b,y,g)$, with the triple $(0,0,0)$
+at a new index $*$ in each list. For distinct indices set
+\begin{equation}\label{II:slack}
+ I_{ij}=\phi_i-\phi_j-\ip{u_j}{V_i-V_j}.
+\end{equation}
+The converse direction below is the smooth convex interpolation theorem of Taylor, Hendrickx and Glineur~\cite{THGmp}, here in the coordinates of the two lists; we include the short argument for completeness.
+\begin{lemma}\label{II:real}
+Subject to the state and point identities, the lists come from
+normalized functions as above if and only if all $I^h_{ij},I^g_{ij}\ge0$.
+\end{lemma}
+\begin{proof}
+For $r$ this necessity is the subgradient inequality. For $f$, apply
+the quadratic upper estimate from integrating its Lipschitz gradient
+to $f-\ip{a_j}{\cdot}$ at $x_i$ with displacement $-\sigma(a_i-a_j)$.
+This function is minimized at $x_j$, giving
+$f(x_i)-f(x_j)-\ip{a_j}{x_i-x_j}\ge \sigma\N{a_i-a_j}^2/2$.
+Expansion gives $I^h_{ij}\ge0$.
+
+Conversely define $P_\phi(V)=\max_j\{\phi_j+\ip{u_j}{V-V_j}\}$, including
+the zero plane. Each plane is active at its own point by \eqref{II:slack}.
+Set
+\begin{equation}\label{II:envelope}
+ r=P_g,\qquad f(X)=\min_Z\{P_h(Z)+\N{X-Z}^2/(2\sigma)\}.
+\end{equation}
+The minimizer $QX=\prox_{\sigma P_h}(X)$ satisfies $(X-QX)/\sigma\in\partial P_h(QX)$.
+Monotonicity implies $\ip{QX-QY}{X-Y}\ge\N{QX-QY}^2$, so both $Q$
+and $I-Q$ are nonexpansive. With $U=(I-Q)/\sigma$, testing each minimizer
+in the other objective gives
+\[
+ \ip{U(Y)}{Y-X}-\tfrac1{2\sigma}\N{Y-X}^2\le f(Y)-f(X)
+ \le\ip{U(X)}{Y-X}+\tfrac1{2\sigma}\N{Y-X}^2 .
+\]
+Thus $\nabla f=U$ with Lipschitz constant at most $1/\sigma$. Joint
+convexity gives convexity of $f$. Since $Qx_i=z_i$,
+the two slopes give exactly \eqref{II:iter}, with zero fixed.
+\end{proof}
+
+\clearpage
+\section{Removing the equality trajectory}\label{II:reduce}
+Adding the star slacks with first index $*$ and inserting $b_i=d_i-a_i$
+gives
+\begin{equation}\label{II:energy}
+ \ip{w_i}{d_i}=\N{d_i}^2+\sigma\N{a_i}^2+h_i+g_i+I^h_{*i}+I^g_{*i}.
+\end{equation}
+Here $h_i,g_i\ge0$ by the reverse star rows. This proves the one-step
+bound. Adding both orientations of a pair in both lists similarly gives
+\[
+ \ip{w_i-w_j}{d_i-d_j}\ge\N{d_i-d_j}^2+\sigma\N{a_i-a_j}^2.
+\]
+With $w_1-w_2=d_1$ we get $\ip{d_1}{d_2}\ge\N{d_2}^2$.
+Adding \eqref{II:energy} at index two gives
+$\ip{w_1}{d_2}\ge2\N{d_2}^2$, as required.
+
+For equality use the proximal-point example of \cite[Lemma~2.3(i)]{Wang}. On the line take $f=0$,
+$r(v)=|v|/N$ and $w_1=1$. The second proximal map reduces each
+positive input by $1/N$ down to a floor of zero. Thus $d_i=1/N$
+through $N$ and zero is the only fixed point. In particular $B_N\ge1$.
+The constant residual in this example suggests subtracting the last
+residual from all the others.
+
+\lead{Reduced coordinates.}
+Write $n=N$, $p=d_n$, $e=w_1-np$, $v_i=d_i-p$, $o_i=n-i$, so $v_n=0$.
+Let
+\[
+ W_i=e-\sum_{j<i}v_j,\qquad Z_i=W_i-(1+\sigma)a_i,\qquad
+ Y_i=W_i-a_i-v_i.
+\]
+By the recurrence,
+\[
+ w_i=(o_i+1)p+W_i,\quad z_i=(o_i+1)p+Z_i,\quad y_i=o_i p+Y_i .
+\]
+Let $G$ be the Gram matrix of the ordered tuple
+$\mathcal V=(e,v_1,\ldots,v_{n-1},a_1,\ldots,a_n)$.
+Record the projections onto $p$ in the first $2n$ entries of
+\[
+ q=(E,D_1,\ldots,D_{n-1},A_1,\ldots,A_n,H_1,\ldots,H_n,F_1,\ldots,F_n),
+\]
+where $E=\ip p e$, $D_i=\ip p{v_i}$, $D_n=0$, $A_i=\ip p{a_i}$,
+$H_i=h_i$ and $F_i=g_i-\ip p{y_i}$. The desired difference is
+\begin{equation}\label{II:obj}
+ L=\N{w_1}^2-n^2\N p^2=G_{11}+2nE .
+\end{equation}
+
+\lead{The retained inequalities.}
+For each ordinary index $j$ use the following entries.
+\[
+\begin{array}{@{}lccccc@{}}
+\toprule
+ &U_j&T_j&R_j&c_j&\ell_j\\
+\midrule
+ \text{Smooth}&a_j&Z_j&H_j&A_j&o_j+1\\
+ \text{Convex}&v_j-a_j&Y_j&F_j&D_j-A_j&o_j\\
+\bottomrule
+\end{array}
+\]
+Take $T_*=0$, $R_*=\ell_*=0$. For each ordinary $j$ and $i\ne j$,
+including $i=*$, require
+\begin{equation}\label{II:row}
+ R_i-R_j+\ip{U_j}{T_j-T_i}+c_j(\ell_j-\ell_i)\ge0 .
+\end{equation}
+For $j=*$ keep precisely
+\begin{equation}\label{II:last}
+ H_i\ge0\quad(1\le i\le n),\qquad
+ F_n+E-\sum_{i=1}^{n-1}D_i-A_n\ge0 .
+\end{equation}
+
+\clearpage
+\section{From reduced data to actual functions}\label{II:lift}
+In the reduced problem impose $G\succeq0$ and
+\eqref{II:row}--\eqref{II:last}, evaluating inner products by bilinearity
+in $G$. Treat $q$ as free scalar data. In particular, its first $2n$
+entries need not arise from any vector in a realization of $G$.
+
+\begin{proposition}[Reduction and lifting]\label{II:lifting}
+Every normalized trajectory gives feasible reduced data with difference
+\eqref{II:obj}. Conversely, if all retained inequalities are strict, then
+one can realize actual trajectories in dimension $\rank G+1$ whose
+retained slacks and difference converge to the reduced ones.
+In particular, strict data with $L<0$ give a violation of the bound.
+\end{proposition}
+\begin{proof}
+For the smooth list substitute $z_i=\ell_i p+T_i$ and $h_i=R_i$ in
+\eqref{II:slack}. This is \eqref{II:row} since $\ip{a_j}p=A_j$.
+For the convex list $b_j=p+U_j$ and $g_i=R_i+\ip p{y_i}$,
+including at the star. The $p$ term in the slope cancels the added
+linear form in the values, leaving \eqref{II:row} with
+$\ip{U_j}p=D_j-A_j$. At $j=*$ the two lists require $H_i\ge0$ and
+\begin{equation}\label{II:dropped}
+ g_i=o_i\N p^2+\eta_i\ge0,\qquad
+ \eta_i=F_i+E-\sum_{j\le i}D_j-A_i.
+\end{equation}
+The last convex value gives \eqref{II:last}. Exactly the $n-1$ conditions
+$g_i\ge0$ for $i<n$ are dropped. Expanding $w_1=np+e$ proves \eqref{II:obj}.
+
+For the converse, factor $G$ as a Gram matrix in $\R^{\rank G}$.
+Write $u$ for the first $2n$ entries of $q$. In a new orthogonal
+coordinate put $p=(0,M)$ and append $u_j/M$ to vector $j$ of
+$\mathcal V$, with $M>0$. The required projections now hold and the
+Gram matrix is $G+uu^\top/M^2$. Use $w_1=np+e$, $d_i=p+v_i$ and
+the recurrence to recover the points, with $h_i=H_i$ and
+$g_i=F_i+\ip p{y_i}$.
+
+For a linear combination $V$ of the tuple, denote the same combination
+of the scalars $u_j$ by $\widehat V$. The change in each \eqref{II:row}
+is exactly
+\[
+ \frac{\widehat U_j(\widehat T_j-\widehat T_i)}{M^2}.
+\]
+This includes $i=*$ with $\widehat T_*=0$. Both types in \eqref{II:last}
+are unchanged. The difference becomes $L+E^2/M^2$, and the omitted
+values are $o_iM^2+\eta_i$.
+
+Let $\varpi$ be the minimum retained slack, including $-L$ in the minimum
+when $L<0$. Let $P$ be the maximum of $E^2$ and all absolute numerators
+in the preceding display. A simultaneous choice is
+\[
+ M=\sqrt{1+\max\big\{P/\varpi,\ \max_{i<n}(-\eta_i/o_i)_+\big\}},
+ \qquad x_+=\max(x,0),
+\]
+with empty maximum zero. All slacks are then positive. Letting $M$
+increase proves convergence. Lemma~\ref{II:real} realizes the functions.
+When $L<0$ we obtain $n^2\N p^2>\N{w_1}^2\ge D^2$. Here $D>0$
+since the fixed set is closed by continuity and a fixed start has
+zero residual throughout.
+\end{proof}
+
+\clearpage
+\section{Finite certificates and the endpoint system}\label{II:root}
+Pack the upper triangle of $G$ once in row order into $x$.
+The $2n^2+n+1$ left sides of \eqref{II:row}--\eqref{II:last} are
+$A(\sigma)x+Bq$, $A(\sigma)=A_0+\sigma A_1$. For each list order \eqref{II:row} by
+increasing $j$ and then increasing $i$, skipping $j$ and putting $*$
+last. Place the $H_i$ rows after the smooth list and the last convex
+value after the convex list. Write $L=c^\top x+b^\top q$, so only the
+first entry of each coefficient vector is nonzero, respectively $1$ and $2n$.
+
+For packed $v$ let $\mathcal D(v)$ be its symmetric expansion with
+the diagonal doubled. Then $\tr(\mathcal D(v)G)=2v^\top x$. A lower
+certificate consists of multipliers $\mu$ satisfying
+\begin{equation}\label{II:dual}
+ \mu\ge0,\qquad B^\top\mu=b,\qquad
+ S=\mathcal D(c-A(\sigma)^\top\mu)\succeq0 .
+\end{equation}
+Indeed, the identity
+\begin{equation}\label{II:decomp}
+ L=\mu^\top(A(\sigma)x+Bq)+\tfrac12\tr(SG)
+\end{equation}
+proves $L\ge0$ since the trace of a product of two positive semidefinite
+matrices is nonnegative. Use Proposition~\ref{II:lifting} and take the
+infimum over fixed states.
+
+\lead{Individual brackets.}
+For each finite row of Table~\ref{II:table} other than six,
+\texttt{brackets.json} gives $[l,u,y,d,z]$ with integer entries.
+At $\theta=l/10^8$ the verifier checks \eqref{II:dual} with $\mu=y/d$,
+$d>0$ and $S\succ0$. At $\theta=u/10^8$ it splits $z=(x,q)$ and verifies
+$G\succ0$, strict slacks and $L<0$. Positive scaling of $z$ is immaterial.
+These are point tests. Nesting proves the bound for every $0<\theta\le l/10^8$.
+The strict inequalities persist for a slightly smaller upper test
+parameter by continuity in $\sigma$, so Proposition~\ref{II:lifting} and nesting
+give $\theta_N<u/10^8$ strictly.
+
+\lead{The six-step equations.}
+Set $n=6$. Restrict $A,B$ for the next display and \eqref{II:dual}
+to these 49 row numbers, counted from zero. Other weights are zero.
+\begin{center}
+\small\ttfamily
+0 5 6 7 8 11 12 13 14 16 18 20 21 22 24 27 28 30 31 33 34 35 40 41\\
+42 43 44 46 47 48 49 52 53 54 55 56 58 61 62 64 65 69 70 71 74 75 76 77 78
+\end{center}
+With $X=(x,q,\mu,\sigma)$ of lengths $78,24,49,1$ define
+\begin{equation}\label{II:phi}
+ \Phi(X)=\big(\pack(GS+SG),\ A(\sigma)x+Bq,\ B^\top\mu-b,\ G_{11}-1\big).
+\end{equation}
+This square system has integer coefficients and degree at most three.
+Let $K=10^{80}$, let $X_0$ be the vector of 152 integers in
+\texttt{center.json} divided by $K$, and set $\rho=10^{-35}$.
+
+\begin{lemma}\label{II:box}
+There is exactly one zero $X_*$ of \eqref{II:phi} in
+$\N{X-X_0}_\infty\le\rho$. It has algebraic coordinates and $\sigma_*>0$.
+At this zero all reduced inequalities and \eqref{II:dual} hold,
+$\rank G=4$, $\rank S=8$ and $L=0$.
+\end{lemma}
+\noindent Define $\theta_*=1/\sigma_*$. The box and equations, together with
+the integer centre, specify the number exactly. Uniqueness is local
+to this box. Sections~\ref{II:bounds} and~\ref{II:signs} prove the lemma.
+
+
+
+\clearpage
+\section{Exact bounds on the isolating box}\label{II:bounds}
+We give the arithmetic for Lemma~\ref{II:box}. All vector norms in this
+section are maximum norms and matrix norms are maximum absolute row
+sums. Let $J_0=\Phi'(X_0)$. Integer evaluation clears $K^3$ for
+$\Phi(X_0)$ and $K^2$ for $J_0$. In particular the differential of
+$GS+SG$ is
+\[
+ (\mathrm dG)S+S(\mathrm dG)+G(\mathrm dS)+(\mathrm dS)G,\qquad
+ \mathrm dS=\mathcal D(-A^\top\mathrm d\mu-A_1^\top\mu\,\mathrm d\sigma).
+\]
+Elimination rounded to multiples of $10^{-42}$ produces a candidate
+inverse $C$. Exact multiplication in \texttt{endpoint.py} checks
+\begin{align*}
+ \N{X_0}_\infty&<100, &
+ f_0=\N{\Phi(X_0)}_\infty&<10^{-55},\\
+ c_0=\N C_\infty&<10^{10}, &
+ e_0=\N{I-CJ_0}_\infty&<1/4 .
+\end{align*}
+Only the checks on the resulting rational matrix are needed.
+
+\lead{Coefficient calculation.}
+For each scalar polynomial $P$ used below expand about the centre,
+collecting equal monomials. Write
+\[
+ P(X_0+h)=\sum_{\alpha}p_\alpha h^\alpha,\qquad
+ d_j(P)=\sum_{|\alpha|=j}|p_\alpha|\quad (1\le j\le3).
+\]
+In \texttt{enclosure.py} coordinate $i$ starts as the integer polynomial
+$K(X_0)_i+Kh_i$ over $K$. Building \eqref{II:phi} from these coordinates
+gives denominators $K,K^2,K^3$ for $G$, $S$ and $\Phi$, respectively.
+A monomial key lists its variable indices with repetitions. Addition
+combines coefficients and multiplication sorts the concatenated keys.
+The constant and linear terms for all 152 equations are checked against
+the separate centre and product-rule evaluations.
+
+For $\N h_\infty\le\rho$ the triangle inequality gives the following
+bounds for a scalar row, with $d_j=d_j(P)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Upper bound\\
+\midrule
+$|P(X_0+h)-P(X_0)|$ & $\rho(d_1+\rho d_2+\rho^2 d_3)$\\
+$|P(X_0+h)-P(X_0)-P'(X_0)h|$ & $\rho^2(d_2+\rho d_3)$\\
+$\sum_i|\partial_iP(X_0+h)-\partial_iP(X_0)|$ & $\rho(2d_2+3\rho d_3)$\\
+$\sum_{i,j}|\partial_i\partial_jP(X_0+h)|$ & $2d_2+6\rho d_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A monomial of degree $j$ contributes total multiplicities $j$ and
+$j(j-1)$ to the two derivative estimates. Taking maxima across the
+equations yields, in order,
+\begin{equation}\label{II:est}
+ 131\rho,\qquad 477\rho^2,\qquad 953\rho,\qquad 953 .
+\end{equation}
+These are ceilings of the calculated factors before multiplying by
+the displayed powers of $\rho$. In particular the whole box has
+$\N{\Phi}_\infty<10^{-30}$. Integrating the last estimate gives a
+second bound on the Jacobian variation. Each calculation uses the
+actual coefficients of the selected rows.
+
+\clearpage
+\section{Isolation, signs and ranks}\label{II:signs}
+\lead{Existence and uniqueness.}
+For $F(X)=X-C\Phi(X)$, \eqref{II:est} gives throughout the box
+\[
+ \N{F'(X)}_\infty\le e_0+953c_0\rho<1/2,\qquad
+ \N{F(X_0)-X_0}_\infty\le c_0 f_0<\rho/2 .
+\]
+Thus $F$ contracts the closed box into itself. The checker also tests the
+direct self-map estimate with the unrounded remainder factor. Even
+rounding up gives $c_0 f_0+e_0\rho+477c_0\rho^2<\rho$. Iteration converges to a unique fixed point, since successive
+differences decrease geometrically; this is the standard Newton-type
+existence test of verified numerics~\cite{Rump}, carried out here with exact
+rational bounds. The inequality $e_0<1$ implies
+$CJ_0$ is invertible, hence so is $C$. The fixed point is precisely a
+zero, and the derivative estimate makes $\Phi'(X_*)$ invertible as well.
+
+To see algebraicity, suppose a maximal algebraically independent subset
+of the coordinates were nonempty. On its rational function field over
+$\mathbb Q$ differentiate with respect to one member. This derivation
+extends across each remaining algebraic adjunction. For a minimal
+polynomial $P$ at $\alpha$ set
+$\partial\alpha=-(\partial P)(\alpha)/P'(\alpha)$, differentiating
+coefficients in the numerator. The denominator is nonzero in
+characteristic zero, and this rule respects the relation $P(\alpha)=0$,
+so it descends to the quotient field. Then
+$\Phi'(X_*)\partial X_*=0$ although one component of $\partial X_*$
+equals one, a contradiction. Finally $(X_0)_\sigma>\rho$. Comparing
+$1/((X_0)_\sigma+\rho)$ and $1/((X_0)_\sigma-\rho)$ with the respective decimal
+endpoints by integer cross multiplication proves Theorem~\ref{II:thm}'s enclosure.
+
+\lead{Transport of signs.}
+For a matrix take the first bound of Section~\ref{II:bounds} entry by
+entry, sum across each row and take the maximum. Use the same
+scalar bound individually for all weights, unselected slacks and
+squared distances between distinct indices in $(0,a_1,\ldots,a_6)$.
+Use the zero-based principal index sets
+$I=(0,6,8,11)$ and $J=(2,3,4,5,7,8,10,11)$. Put $\eta=10^{-12}$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Object & Count & Test at centre & Change at most\\
+\midrule
+Selected weights &49& $> \rho$ & $\rho$\\
+Unselected slacks &30& $> \eta$ & $22\rho$\\
+Squared distances &21& $> \eta$ & $4\rho$\\
+$G+S$ &1& $\succ\eta I_{12}$ & $250\rho$\\
+$G_{I,I}$ &1& $\succ\eta I_{4}$ & $4\rho$\\
+$S_{J,J}$ &1& $\succ\eta I_{8}$ & $210\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each variation is smaller than the corresponding centre value or
+spectral margin. For symmetric changes the row norm bounds the spectral
+norm, so all three matrices stay positive definite.
+
+At the zero, $GS+SG=0$. With $H=G-S$ this gives $(G+S)^2=H^2$.
+The positive square root is unique, whence
+\[
+ G+S=|H|,\qquad G=(|H|+H)/2,\qquad S=(|H|-H)/2.
+\]
+Diagonalizing $H$ gives $G,S\succeq0$ and $GS=0$. The ranks sum to
+at most twelve and the two blocks force at least four and eight.
+All selected slacks vanish and all other weights are zero. Therefore
+\eqref{II:decomp} gives $L=0$, completing Lemma~\ref{II:box} and the lower
+certificate at six.
+
+\clearpage
+\section{A violation at every larger parameter}\label{II:above}
+Start at $X_*$ and keep the rank-four matrix $G$ fixed. We need
+strict feasibility in order to use Proposition~\ref{II:lifting}. Changing
+the parameter opens the smooth inequalities. A second change then
+makes the convex inequalities strict and the objective negative.
+
+\lead{Smooth inequalities.}
+Fix any real $\theta>\theta_*$ and put $\sigma'=1/\theta$, $\epsilon=\sigma_*-\sigma'>0$.
+Change $\sigma_*$ to $\sigma'$ and replace $H_i$ by $H_i+\epsilon\N{a_i}^2/2$.
+The smooth $T_i$ increases by $\epsilon a_i$. Thus each smooth
+slack gains
+\begin{align*}
+ \tfrac{\epsilon}{2}(\N{a_i}^2-\N{a_j}^2)
+ +\epsilon\ip{a_j}{a_j-a_i}
+ &=\tfrac{\epsilon}{2}
+   (\N{a_i}^2+\N{a_j}^2-2\ip{a_i}{a_j})\\
+ &=\tfrac{\epsilon}{2}\N{a_i-a_j}^2>0 .
+\end{align*}
+Taking $a_*=0$ includes both star orientations. The strict comparison
+uses all the squared-distance tests in Section~\ref{II:signs}. Neither
+the convex slacks nor $L$ have changed.
+
+\lead{Convex inequalities.}
+For $\delta>0$ apply the increments
+\[
+ \Delta E=-\delta,\quad \Delta D_i=-3\delta\,\mathbf1_{\{i=1\}},
+ \quad\Delta A_i=\Delta D_i-\delta o_i,\quad
+ \Delta F_i=\delta(o_i^2/2-1).
+\]
+In particular $\Delta D_6=\Delta A_6=0$. For the convex rows the
+change in $c_j$ is $\delta o_j$. For ordinary $i\ne j$, the gain in
+\eqref{II:row} is
+\[
+ \Delta F_i-\Delta F_j+\delta o_j(o_j-o_i)
+ =\tfrac{\delta}{2}(o_i^2-o_j^2+2o_j^2-2o_io_j)
+ =\tfrac{\delta}{2}(o_i-o_j)^2>0 .
+\]
+For $i=*$ it is $-\Delta F_j+\delta o_j^2
+=\delta(1+o_j^2/2)>0$. For the last convex value in \eqref{II:last} it is
+\[
+ \Delta F_6+\Delta E-\sum_{j<6}\Delta D_j-\Delta A_6
+ =-\delta-\delta+3\delta-0=\delta .
+\]
+The smooth $H_i$ rows are unchanged by this second operation. The
+other smooth rows change by $\Delta A_j(\ell_j-\ell_i)$, of absolute
+value at most $48\delta$ because $|\Delta A_j|\le8\delta$ and
+$|\ell_j-\ell_i|\le6$. If the minimum smooth slack after the first
+operation is $\omega_0$, choose $\delta=\omega_0/96$. All smooth rows
+stay strict. Meanwhile $L$ changes by $12\Delta E=-12\delta$.
+
+\lead{Dimension and field.}
+The lift now gives an actual violation in dimension $4+1$ for every
+real $\theta>\theta_*$. For rational $\theta>\theta_*$ one can additionally choose rational
+data. Approximate just $w_1,(d_i),(a_i),(h_i),(g_i)$ by rationals.
+Recompute all dependent points by the identities in
+Section~\ref{II:interp}. Strictness of the finitely many inequalities
+and the strict violation persist by continuity. All planes and the
+quadratic coefficient of \eqref{II:envelope} then have rational data.
+
+\clearpage
+\section{A rational counterexample in five dimensions}\label{II:example}
+Set $\gamma=1$, $\sigma=\beta=100000/283839$, so $\theta=2.83839$.
+The following tables specify \texttt{example.json} exactly.
+\textbf{Divide every data entry by $10^{24}$.} The first two tables
+give the five coordinates of each vector.
+{\fontsize{9.35}{11.6}\selectfont
+\begin{center}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}lrrr@{}}\toprule
+&Coordinate 1 & Coordinate 2 & Coordinate 3\\\midrule
+$w_1$ & 1000000000000000000000000 & 0 & 0\\
+$d_1$ & 508438602646654345331845 & 5879058751125924371661 & 16083562674101949307036\\
+$d_2$ & 349888189531300172956231 & 30564681244698178383993 & 19290566734230240175147\\
+$d_3$ & 216157285048901042682316 & 32935042200615763562969 & 24880509538747338090206\\
+$d_4$ & 120003584514415104951070 & 23427588921672013527501 & 18882567811464834477524\\
+$d_5$ & 50224360083747828872620 & 12115457331701936360634 & 9875683529123476644853\\
+$d_6$ & 0 & 0 & 0\\
+$a_1$ & 25571484291661039121356 & 52614853005635280175319 & 0\\
+$a_2$ & -225585375575694774465245 & 34220744070074817906631 & 31476480403289698965013\\
+$a_3$ & -359870134877131564847677 & 36342746517402521443719 & 37218909791254841071074\\
+$a_4$ & -395464976790144035522179 & 33772651186241151334579 & 35573695800153271767988\\
+$a_5$ & -359695480313602474150942 & 34239516103850513946241 & 35578401319973648728107\\
+$a_6$ & -272009538372033228151968 & 37922454916829260421745 & 37637494411358288803847\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}lrr@{}}\toprule
+&Coordinate 4 & Coordinate 5\\\midrule
+$w_1$ & 0 & 179999999997222222222022222222\\
+$d_1$ & 5853854962023551654265 & 29999999997790603165335877579\\
+$d_2$ & 4172167363382120825866 & 29999999998856380249168406123\\
+$d_3$ & 3205328538809159729447 & 29999999999600594538166219192\\
+$d_4$ & 275204669001313870871 & 29999999999981369258720374943\\
+$d_5$ & 23787291876977530452 & 30000000000090505301799489632\\
+$d_6$ & 0 & 30000000000000000000000000000\\
+$a_1$ & 0 & -97160806851260151\\
+$a_2$ & 726504022868871566525 & 1242633204922591523\\
+$a_3$ & 0 & 1988473723224597254\\
+$a_4$ & 2762385393463421769141 & 2190957976439203120\\
+$a_5$ & 5550374965287972714195 & 1989448200696341032\\
+$a_6$ & 5333312600719429572493 & 1493089698039815110\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}lrr@{}}\toprule
+&$h_i$ & $g_i$\\\midrule
+$i=1$ & 3454623593303149215765 & 4499999999896480008974585554199540\\
+$i=2$ & 3052535619478950494531 & 3599999999906011359604700376942859\\
+$i=3$ & 1739940869220074082916 & 2699999999920583220363068274554164\\
+$i=4$ & 637949835591335697963 & 1799999999938356261407442684152910\\
+$i=5$ & 14690119229310979 & 899999999963951959052980939021442\\
+$i=6$ & 8564772491162465 & 6000000000000\\
+\bottomrule\end{tabular}\end{center}
+}
+
+\noindent Form $w_{i+1}=w_i-d_i$, $x_i=w_i-a_i$, $z_i=x_i-sa_i$,
+$y_i=x_i-d_i$ and $b_i=d_i-a_i$. Take the two maxima of seven planes
+and the envelope in \eqref{II:envelope}. Direct rational substitution in
+the 42 ordered pairs per list gives
+\[
+ \min_{i\ne j} I^h_{ij}>93\cdot10^{-12},\qquad
+ \min_{i\ne j} I^g_{ij}>2\cdot10^{-12},\qquad
+ 36\N{d_6}^2-\N{w_1}^2>64\cdot10^{-12}.
+\]
+Thus Lemma~\ref{II:real} gives a violation independently of the isolated
+root. The two squared quantities in the last comparison are each near
+$3.24\cdot10^{10}$. Subtraction in ordinary double precision can lose
+the entire difference.
+
+\clearpage
+\section{A potential for the longer horizons}\label{II:uniform}
+We now fix $\theta=71/25$, hence $\sigma=25/71$, and prove the bound for every
+$N\ge11$. We use the basic terms of the potential in
+\cite[Section~4]{EPsmooth}, setting the correction coefficients to zero,
+taking unit relaxation and adjusting the smooth list to $\sigma$. This gives
+\[
+ \E_j=\N{w_j}^2+2(j-1)(h_j+g_j)+(j^2-1)\N{d_j}^2 .
+\]
+It starts at $\E_1=\N{w_1}^2$. Expanding the square and using
+\eqref{II:energy} at $N$ yields
+\begin{equation}\label{II:end}
+ \E_N-N^2\N{d_N}^2=
+ \N{w_N-d_N}^2+2\sigma\N{a_N}^2+
+ 2(I^h_{*N}+I^g_{*N})+2N(h_N+g_N)\ge0.
+\end{equation}
+We need descent only over suitable blocks of updates. The use of
+interpolation weights on such blocks follows the approach in
+Part~I (Sections~\ref{I:sec:changes}--\ref{I:sec:tail}). We give the construction and all tests here.
+
+\lead{Eliminating function values.}
+Consider $m$ updates from $k$ to $k+m$, with $m+1$ evaluations
+numbered locally from $0$ to $m$. For the smooth and convex lists
+use square matrices $J,K'$ respectively. For either matrix $M$ require
+nonpositive off-diagonals and row and column sums
+\begin{equation}\label{II:sums}
+ r=(2,\ldots,2,0),\qquad c=(2(1-k),0,\ldots,0,2(k+m-1)).
+\end{equation}
+Here $r,c$ stand only for these sums. For its list, expansion of
+\eqref{II:slack} gives the nonnegative quantity
+\begin{equation}\label{II:flow}
+ \sum_{i\ne j}(-M_{ij})I_{ji}+\sum_i r_i I_{*i}
+ =\sum_{i,j} M_{ij}\ip{u_i}{V_j}-\sum_i c_i \phi_i.
+\end{equation}
+Indeed the off-diagonal value terms give $r_i-c_i$ at $\phi_i$, and the
+star term gives $-r_i$. The coefficient of $\ip{u_i}{V_i}$ is
+$r_i-\sum_{j\ne i}M_{ij}=M_{ii}$.
+
+Subtract both combinations from $\E_k-\E_{k+m}$. The column sums
+cancel the values exactly. It suffices to show that the remainder
+\begin{align}
+ R={}&\N{w_k}^2-\N{w_{k+m}}^2+(k^2-1)\N{d_k}^2
+       -((k+m)^2-1)\N{d_{k+m}}^2 \notag\\
+    &\quad{}-a^\top J z-b^\top K'y \label{II:rem}
+\end{align}
+is nonnegative. Each matrix product here denotes the sum of inner
+products on the right of \eqref{II:flow} for that block.
+
+\lead{A scalar matrix test.}
+All vectors in a block span a finite-dimensional space, so take
+one coordinate at a time. Use the $2m+3$ variables
+\[
+ w_k,\ d_{k+m},\ a_{k+m},\quad
+ (d_{k+j}-d_{k+m})_{0\le j<m},\quad
+ (a_{k+j}-a_{k+m})_{0\le j<m}.
+\]
+Substitute the recurrence for $w$, then $b=d-a$, $71z=71w-96a$,
+$71y=71(w-a-d)$. The integer matrices in \texttt{uniform.json}
+represent weights over $Q=242\cdot10^9$. The checker forms the
+symmetric matrix of $2\cdot71Q R$, adding each product of linear forms
+in both orders. In every block the first two rows and columns vanish
+exactly. It suffices to test positivity on the remaining coordinates.
+
+\clearpage
+\section{Six starts and a repeatable block}\label{II:blocks}
+\lead{Starting at one.}
+The first array of \texttt{uniform.json} supplies six pairs $(J,K')$
+at $k=1$ in order $m=10,\ldots,15$. Direct checks establish the signs,
+\eqref{II:sums}, the two zero rows and positive definiteness of the
+remaining matrices of orders $21,23,25,27,29,31$. Consequently
+$\E_1\ge\E_{m+1}$ at each of these six endpoints.
+
+\lead{Starting at any $k\ge11$.}
+Set $m=6$. The second array gives three pairs $P_0,P_1,P_2$ with
+the same denominator $Q$. Use the componentwise combination
+\begin{equation}\label{II:tail}
+ (J,K')=(k-11)^2P_0+22(k-11)P_1+121P_2 .
+\end{equation}
+All three pairs have nonpositive off-diagonals and all three factors
+are nonnegative for $k\ge11$. The row and column identities and the
+required zero rows are polynomial identities of degree at most two.
+Indeed, in the local coordinates only the weights and the explicit
+squared-index terms of \eqref{II:rem} depend on $k$. Three evaluations
+at $k=0,1,-1$ prove the identities. No sign condition on the combined
+weights is used at those evaluation points.
+
+Write $T(k)$ for the $13\times13$ block. Apply a congruence by $\operatorname{diag}(1,1/k,\ldots,1/k)$, leaving the
+coordinate $a_{k+6}$ unscaled. For a given entry let $d$ be the
+number of scaled indices, counted with multiplicity. If the polynomial
+entry $f(k)$ has values $a,b,c$ at $0,1,-1$, then
+\[
+ 2f(k)=2a+(b-c)k+(b+c-2a)k^2 .
+\]
+The checker verifies that the coefficients above degree $d$ vanish.
+Reversing the first $d+1$ coefficients and padding to length three
+gives $p,q,u$ with $2f(k)/k^d=p+q/k+u/k^2$.
+
+Put $v=11/k\in(0,1]$. Entry by entry the resulting expression is
+\[
+ (1-v)^2p+2v(1-v)(p+q/22)+v^2(p+q/11+u/121).
+\]
+The three scalar weights are nonnegative and sum to one. Multiplying
+the three Bernstein coefficient matrices by $242$ gives integer entries
+\[
+ 242p,\qquad 242p+11q,\qquad 242p+22q+2u .
+\]
+Each matrix is positive definite by exact elimination. The congruence
+is invertible, so the unscaled $T(k)$ is positive definite. This proves
+$\E_k\ge\E_{k+6}$ for all integers $k\ge11$.
+
+\lead{Completing the proof of Theorem~\ref{II:thm}.}
+For $N\ge11$ set $r=(N-11)\bmod6$, $m=10+r$, $k_0=m+1$.
+Then $11\le k_0\le16$ and $N-k_0=6\lfloor(N-11)/6\rfloor$.
+Apply the starting block and then exactly $(N-k_0)/6$ further blocks,
+possibly zero. By \eqref{II:end} this gives the result at $71/25$.
+Section~\ref{II:reduce} covers one and two. All finite lower tests for
+$3\le N\le10$, $N\ne6$, exceed $71/25$. Since $\theta_*<71/25$, nesting,
+Lemma~\ref{II:box} and the line example prove sharpness up to and including
+$\theta_*$. Section~\ref{II:above} excludes every larger value. The finite
+tests and the enclosure of $\theta_*$ give the table. \hfill$\square$
+
+
+\clearpage
+\section{Certificate register and replay}\label{II:register}
+The arithmetic part of the proof consists of four data files and a
+standard-library Python verifier. The data have the following SHA-256
+digests, in the order used in the replay.
+\medskip
+\cert{example.json}{49e56f5ec14a94280b9369af6a671f862975882376fc265cb411d9cdee8bf4a6}
+\cert{uniform.json}{fee4dbe5be37e1b1123b8fc51766ecd753968aeb4bb5627e9908c37d625d8f46}
+\cert{center.json}{e769e61d53c6c148bb8c2ae65343432239bec51d3457b89f828bec220cbbaa37}
+\cert{brackets.json}{14c24ba0dcf1c496f142c0f220987241fe5cf3b68ce29158bc74bc973106e0ae}
+\medskip
+
+\noindent From the extracted archive, run either command with Python
+3.10 or newer available as \texttt{python3}.
+\begin{verbatim}
+    sh verify/stepsize/verify.sh quick
+    sh verify/stepsize/verify.sh full
+\end{verbatim}
+Both modes check the verifier manifest and all four certificates.
+Quick mode runs the proof checks with Python optimization enabled.
+Full mode repeats them in ordinary Python, tests the encodings on
+finite examples and requires rejection of deliberately altered data.
+A failed requirement returns a nonzero status.
+
+\lead{How to inspect the calculations.}
+The five-dimensional example can be checked separately using only
+Section~\ref{II:example} and \eqref{II:slack}. In \texttt{witness.py} every
+decimal string is parsed as a rational. All other JSON numbers must
+be integers. The two arrays of block weights are used by
+\texttt{uniform.py}. The ordering in Section~\ref{II:root} is implemented
+in \texttt{forms.py} and shared by \texttt{brackets.py} and
+\texttt{endpoint.py}. The latter uses \texttt{enclosure.py} for the
+box tests. The file \texttt{bounds.txt} records rounded-up factors
+for comparison after exact calculation. All decisions about margins
+use the recomputed rational bounds.
+
+For positive definiteness the verifier first checks symmetry. After
+clearing positive denominators, it uses integer elimination on the
+upper triangle. At stage $k$, with pivot $p$ and previous pivot $p'$
+(initially $1$), the update for $k<i\le j$ is
+\[
+ m_{ij}\ \longleftarrow\ (p m_{ij}-m_{ki}m_{kj})/p'.
+\]
+The checker requires $p>0$ and exact division. The update is a positive
+multiple of the trailing Schur complement. Completing the square at
+each pivot therefore proves positive definiteness, including for the
+shifted centre matrices in Section~\ref{II:signs}.
+
+\lead{What is checked.}
+The extra tests in \texttt{crosscheck.py} compare packed and original
+inequalities for $3\le n\le20$ on signed data. They also compare all
+152 Jacobian columns with exact symmetric differences and check the
+centred polynomial at signed displacements. These tests help detect
+implementation errors. The proof for the whole box uses the coefficient
+sums, and the proof for unbounded horizons uses \eqref{II:tail}.
+
+Numerical searches can suggest an active set, a centre or weight
+matrices. No optimizer or stopping tolerance is needed to verify
+these files. This is a computer-assisted proof. Its interpretation
+of the polynomial equations, the lifting argument and the passage
+from blocks to all horizons are mathematical arguments in the text.
+The verifier does not formalize those arguments in a proof assistant.
+
+
+\clearpage
+\section{Numerical exploration of the safe region}\label{sec:numerics}
+Everything in this section is numerical evidence from floating-point
+semidefinite programming. It is not used in any proof and is labelled as such
+in Table~\ref{tab:claims}. The programs and their outputs are distributed in
+\texttt{verify/numerics/}.
+
+\lead{Method.} For fixed $(\theta,\lambda,N)$ the worst case
+$B_N(\theta,\lambda)$ is the value of a performance-estimation problem built from
+the interpolation conditions for smooth convex and convex functions
+\cite{DT,THGmp,THGcomp,RTBG}. Solved directly, this problem is badly
+conditioned near the thresholds, because nearly extremal instances need one
+very long direction (the parameter $M\to\infty$ of
+Proposition~\ref{II:lifting}). We therefore used two formulations written from
+the text of this paper. The first is the reduced problem of
+Section~\ref{II:reduce}, generalized to arbitrary relaxation by replacing the
+coefficients $o_i+1$ and $o_i$ by $1+(N-i)\lambda$ and $(N-i)\lambda$; its
+optimal value is negative exactly when the reduced data violate the bound. The
+second keeps $d_N$ as an explicit coordinate of the Gram matrix, restores all
+interpolation rows and normalizes $c_N^2\N{d_N}^2=1$, so that its value is
+$1/B_N$. We used the interior-point solver Clarabel through CVXPY in double
+precision. A threshold was located on a grid of step $0.025$ in $\lambda$ by the
+first violation of the reduced problem below $-2\cdot10^{-5}$, refined by eight
+bisection steps, and then accepted only if the second formulation gave
+$B_N-1<10^{-5}$ at $\lambda_N-0.01$ and $B_N-1>10^{-5}$ at $\lambda_N+0.01$.
+
+\lead{Calibration.} The same procedure recovers every proved value. At
+$\theta=1$ it places $\lambda_2$ in $[1.3966,1.3967]$, against
+$\ls=1.396641\ldots$, and it finds no violation for $N=3,4$ below $1.49$,
+consistent with the proved range $7/5$. At $\lambda=1$ the computed curves cross
+$\lambda=1$ at $\theta\approx2.8384$ for $N=6$, near $2.886$ for $N=7$ and near
+$2.976$ for $N=5$, in agreement with Table~\ref{II:table}. For horizons
+$N\ge8$ and $\theta\le3$ the solver noise is of order $10^{-5}$, the same size as
+genuine violations close to a threshold, and those curves were not accepted.
+
+\subsection{The deciding horizon moves along the boundary}\label{sec:map}
+Table~\ref{tab:map} lists the accepted per-horizon thresholds. The smallest
+entry in each row is the numerical boundary of $\mathcal S$ among horizons
+$N\le10$, and Figure~\ref{fig:map} draws the curves.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.12}
+\input{tab_map.tex}
+\caption{Numerical per-horizon relaxation thresholds $\lambda_N(\theta)$
+(accepted values only; a dash means no accepted violation for $\lambda\le1.6$ or
+an unaccepted value; entries above $\sqrt2$ are irrelevant to $\mathcal S$ by Corollary~\ref{cor:region}). The smallest value in each row is in bold and its horizon
+is the deciding horizon among $N\le10$. Values are accurate to about
+$\pm0.005$.}\label{tab:map}
+\end{table}
+
+Four features stand out. (i) For $\theta<1$ the first update still decides,
+and its threshold rises towards the proximal-point value $\sqrt2$ as $\theta\to0$;
+so the slice of $\mathcal S$ at a fixed $\theta<1$ appears to extend beyond
+$\ls$, which Theorem~\ref{I:main} proves only at $\theta=1$ and as a lower bound
+for $\theta<1$. (ii) The deciding horizon changes from $N=2$ to $N=3$ near
+$\theta\approx1.6$, then to $4$, $5$, $6$ and $7$ near $\theta\approx1.95$, $2.35$, $2.7$ and $2.95$
+(locations by linear interpolation between grid points).
+(iii) The relaxation endpoint and the stepsize endpoint are two points of one
+curve; along it the safe relaxation falls from $\ls$ at $\theta=1$ to $1$ at
+$\theta_*$. (iv) For $\theta\ge3$ the deciding horizon keeps increasing (seven at
+$\theta=3$, eight at $3.25$, nine at $3.5$ and ten, the largest computed, from $\theta=4$), so
+beyond about $\theta=3.5$ the row minima in Table~\ref{tab:map} are only upper
+estimates of the boundary.
+
+\subsection{How large is the failure beyond the thresholds?}\label{sec:excess}
+Table~\ref{tab:excess} gives the numerical worst-case excess $B_N-1$ of the
+deciding horizon a little beyond each threshold. Near both endpoints the
+excess grows roughly quadratically, about $40(\lambda-\ls)^2$ at $\theta=1$
+and about $0.08(\theta-\theta_*)^2$ at $\lambda=1$. Thus crossing either
+threshold by a small amount costs very little in this worst case; the excess
+reaches $1\%$ only near $\lambda=1.41$ at $\theta=1$ and near $\theta=3.2$ at $\lambda=1$.
+Above $\lambda=\sqrt2$ the one-update worst case is at least the proximal-point
+value $(\lambda^2-1)^2$, which is already $1.2155$ at $\lambda=1.45$.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\theta=1$: $\lambda$ & 1.397 & 1.398 & 1.400 & 1.410\\
+$B_2-1$ & $5\cdot10^{-6}$ & $7\cdot10^{-5}$ & $4.7\cdot10^{-4}$ & $9.1\cdot10^{-3}$\\ \midrule
+$\lambda=1$: $\theta$ & 2.85 & 2.90 & 3.00 & 3.20\\
+$B_6-1$ & $1.4\cdot10^{-5}$ & $2.9\cdot10^{-4}$ & $2.0\cdot10^{-3}$ & $9.8\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Numerical worst-case excess beyond the two thresholds. At $\theta=1$
+all other horizons $N\le10$ stay within solver noise ($\le2\cdot10^{-5}$) for
+$\lambda\le1.414$. At $\lambda=1$ the horizon $N=7$ reaches $3\cdot10^{-5}$ at
+$\theta=2.9$ and $1.2\cdot10^{-3}$ at $\theta=3$, and $N=5$ reaches
+$2.5\cdot10^{-3}$ at $\theta=3.2$.}\label{tab:excess}
+\end{table}
+
+\subsection{The algebraic degree of \texorpdfstring{$\theta_*$}{theta*}}\label{sec:degree}
+Lemma~\ref{II:box} proves that $\theta_*$ is algebraic but gives no minimal
+polynomial. Starting from the certified centre, four Newton steps with the
+exact integer evaluator of the verifier and $2000$-digit ball arithmetic
+reduce the residual of the system \eqref{II:phi} below $10^{-1999}$ and give
+$\theta_*$ to about $1980$ digits. An LLL search for an integer relation among
+$1,\theta_*,\dots,\theta_*^d$ for every degree $d\le60$ and for $d=64,72,80$ found
+no relation: in each case the shortest vector has the size expected for a
+number with no such relation, about $10^{1930/(d+1)}$. Allowing for the
+approximation factor of LLL, this rules out, numerically, any integer
+polynomial of degree at most $80$ with coefficients below about $10^{11}$
+vanishing at $\theta_*$, and much larger coefficients for smaller degrees. The degree of $\theta_*$ is therefore either large or
+its minimal polynomial has large coefficients, in contrast with the degree
+nine of $\ls$. The digits and the search are in \texttt{verify/numerics/}.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}\itemsep3pt
+\item \emph{The whole boundary.} Is the boundary of $\mathcal S$ a finite union of
+algebraic arcs, one for each deciding horizon, as Figure~\ref{fig:map}
+suggests? Is each slice $\{\lambda:(\theta,\lambda)\in\mathcal S\}$ an interval, and
+does the deciding horizon grow without bound as $\theta\to\infty$? Theorem~\ref{I:main}
+settles only $\theta=1$, Theorem~\ref{II:thm} only $\lambda=1$.
+\item \emph{The slice $\theta<1$.} Numerically the one-update threshold
+increases from $\ls$ to $\sqrt2$ as $\theta$ decreases. A proof would extend the
+parametrized identity of Section~\ref{I:sec:two} to $\theta<1$.
+\item \emph{Long runs.} What are $\inf_{N\ge N_0}\lambda_N(\theta)$ and
+$\inf_{N\ge N_0}\theta_N$? Table~\ref{II:table} shows $\theta_N$ rising to $5.22$ at
+$N=20$, and Part~I proves $\lambda_N(1)\ge7/5$ for $N\ge3$.
+\item \emph{Beyond the threshold.} Is $\N{d_N}\le C D/c_N$ with $C$ close to one
+just beyond the thresholds, as Table~\ref{tab:excess} suggests, and is the
+growth exactly quadratic?
+\item \emph{The number $\theta_*$.} Find its minimal polynomial, for instance by
+elimination from the rank-four and rank-eight structure of Lemma~\ref{II:box}.
+\item \emph{Other variants.} The reversed order of the two proximal steps,
+variable parameters and the smallest dimension of a violating instance (three
+and five here) are open.
+\end{enumerate}
+
+\section*{Summary in plain language}
+Douglas--Rachford splitting has two settings that users choose: how far to
+push each update (the relaxation) and how large a proximal step to take
+compared with how curved the smooth part is (the ratio $\gamma/\beta$). For the
+simpler proximal point method there is an exact formula for how short the
+updates must have become after a given number of iterations. This paper asks
+when that formula remains valid once a smooth term is added, for every problem
+and every iteration count. Two exact answers are proved. If the proximal step is
+allowed to be as large as the smoothness scale, the formula holds exactly when
+the relaxation is at most $1.39664\ldots$, a number with a degree-nine equation;
+just beyond that, the formula can fail only after a single update, and only
+slightly. At the standard
+relaxation of one, the formula holds exactly when the proximal step is at most
+$2.83839\ldots$ times the smoothness scale; just beyond that, it can fail only
+for the sixth step.
+Computations suggest that between these two settings the step that breaks the
+formula first moves from the second to the sixth. Beyond the limits the
+formula fails by tiny amounts at first; the method still converges.
+
+\section*{Assurance and availability}
+This work was prepared with AI assistance. The proofs were checked internally:
+by exact replay of every certificate, by independent re-derivation of the
+one-update identity and independent exact checks of both rational
+counterexamples, and by adversarial review with a separate language model.
+It has not been peer reviewed and has not been formalized in a proof assistant.
+The text is dedicated to the public domain under CC0~1.0; original code is
+under the MIT licence. The certificate files, verifiers and numerical programs
+accompany this paper.
+
+\clearpage
+\appendix
+\section{Certificate register for Part I}\label{sec:files}
+The seven files under \texttt{verify/relaxation/certificates/} are part of the
+proof of Theorem~\ref{I:main}. The table gives the SHA-256 digest of each complete
+file, including its final newline. Plain integers and strings of the form
+\texttt{p/q} denote exact rationals. Dense coefficient lists start with the
+constant term. A sparse row gives all exponents in order followed by the
+coefficient, with omitted monomials zero.
+\begin{center}
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{3pt}
+\noindent\makebox[28mm][l]{\textbf{File}}\textbf{SHA-256}\par\vspace{2pt}\hrule\vspace{3pt}
+\cert{base.json}{165d0ab63f027c1e4f219752455cd25a9e4dae5e353f4cf23c2e5d6e90a5174d}
+\cert{blocks.json}{336173a4a51b8085c3dd6273f78fa6ded8eee9eb9b3e75c16ab4e611103bc27b}
+\cert{local.json}{52762d1073d84238a4a700d4175447043551451a0baf61475fdbb7c76dbc5b90}
+\cert{root.json}{cb2da36baef80983eabe53acc714dad99e30b6dcecb568a35df296a7c16a1abc}
+\cert{tail.json}{11b917b5dd0d40a8d7183e814a19fa9f23576c58846d23096c5c931c99a991e7}
+\cert{two.json}{654828c119a8b4d6d1cc130d3257b87c5fcacc3cf3b9ed86f3f0b660a638b819}
+\cert{witness.json}{35e2b4f7b65a63e41e34d37ee4eca22ecc187821da89701c2fc330a258c85029}
+\smallskip\hrule
+\end{minipage}
+\end{center}
+
+\lead{Algebraic data.}
+In \file{root}, \file{two} and \file{witness}, the symbol
+\texttt{x} represents $s$ and \texttt{L} represents $\lambda$ or the
+indeterminate of $F$. A rational function is a pair of coefficient lists,
+numerator first. Sign records also contain factorizations, intervals,
+strictness flags and both transformed lists. In the first file the
+Sylvester entries are polynomials in $L$. The residue lists begin at
+$r_0$. In the second, \texttt{signed\_matrix} has the actual matrix
+entries, and the sign records use the negatives of off-diagonal entries.
+The Gram factors include the zero direction for $d_2$.
+The third file orders the Taylor coefficients from $g_0$ through $g_4$.
+
+\lead{Energy and block data.}
+In \file{local} the outer powers follow the listed variables, with
+\texttt{r} denoting the residual increment, \texttt{hp,gp} the next
+values and $w_k=e+\omega d$. Each inner list is a polynomial in
+$(k,L,\omega)$. In \file{blocks} each weight record gives the list,
+$i,j$ for $I_{ij}$, the polynomial in $L$ and its two endpoint values.
+Unlisted edges have zero weight. Matrix entries follow the coordinate
+order of Section~\ref{I:sec:blocks}. File \file{tail} separates powers of
+$k$ in matrix entries from powers of $k-5$ in determinants; its variable
+order $(a,b,v,t,u)$ is our $(a,b,v,b_+,v_+)$. In
+\file{base} the box order is that of Section~\ref{I:sec:small}. Transformed
+exponents correspond to the $\lambda,u,z$ axes, using zero for absent $u$.
+
+\lead{Replay and trust base.}
+From the release directory run \texttt{./verify/relaxation/verify.sh quick}
+with SymPy~1.14.0 and mpmath~1.3.0 available, or \texttt{full} to add
+cross-checks and fourteen rejection tests of corrupted inputs. The verifier
+rebuilds all seven files from the identities in the text with SymPy, compares
+them byte for byte, and replays every sign test, pivot and determinant in
+exact rational arithmetic with the Python standard library. The derivation of
+the defining identities therefore relies on SymPy; the one-update identity
+\eqref{I:square} was in addition re-derived independently
+(\texttt{verify/independent/}). Part~II is replayed by
+\texttt{verify/stepsize/verify.sh}, which needs only the Python standard library
+(Section~\ref{II:register}).
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{AZ} H.~Abbaszadehpeivasti and M.~Zamani. On the convergence rate of the Douglas--Rachford splitting algorithm. \arx{2509.06676}, version~2, 2025 (Conjecture~3.5 in the HTML numbering).
+\bibitem{BCbook} H.~H.~Bauschke and P.~L.~Combettes. \emph{Convex Analysis and Monotone Operator Theory in Hilbert Spaces}, 2nd ed. Springer, 2017. \href{https://doi.org/10.1007/978-3-319-48311-5}{doi:10.1007/978-3-319-48311-5}.
+\bibitem{DY16} D.~Davis and W.~Yin. Convergence rate analysis of several splitting schemes. In \emph{Splitting Methods in Communication, Imaging, Science, and Engineering}, Springer, 2016, 115--163. \href{https://doi.org/10.1007/978-3-319-41589-5_4}{doi:10.1007/978-3-319-41589-5\_4}.
+\bibitem{DY} D.~Davis and W.~Yin. Faster convergence rates of relaxed Peaceman--Rachford and ADMM under regularity assumptions. \emph{Mathematics of Operations Research} 42(3):783--805, 2017. \href{https://doi.org/10.1287/moor.2016.0827}{doi:10.1287/moor.2016.0827}.
+\bibitem{DT} Y.~Drori and M.~Teboulle. Performance of first-order methods for smooth convex minimization: a novel approach. \emph{Mathematical Programming} 145:451--482, 2014. \href{https://doi.org/10.1007/s10107-013-0653-0}{doi:10.1007/s10107-013-0653-0}.
+\bibitem{EB} J.~Eckstein and D.~P.~Bertsekas. On the Douglas--Rachford splitting method and the proximal point algorithm for maximal monotone operators. \emph{Mathematical Programming} 55:293--318, 1992. \href{https://doi.org/10.1007/BF01581204}{doi:10.1007/BF01581204}.
+\bibitem{EPsmooth} Evidence Press. Douglas--Rachford splitting with a smooth term. Release of 17 December 2026. \href{https://doi.org/10.5281/zenodo.25345548}{doi:10.5281/zenodo.25345548}.
+\bibitem{EPdr} Evidence Press. Cocoercivity does not give a quadratic residual rate for Douglas--Rachford splitting. Release of 5 November 2026. \href{https://doi.org/10.5281/zenodo.23990902}{doi:10.5281/zenodo.23990902}.
+\bibitem{GB} P.~Giselsson and S.~Boyd. Linear convergence and metric selection for Douglas--Rachford splitting and ADMM. \emph{IEEE Transactions on Automatic Control} 62(2):532--544, 2017. \href{https://doi.org/10.1109/TAC.2016.2564160}{doi:10.1109/TAC.2016.2564160}.
+\bibitem{GY20} G.~Gu and J.~Yang. Tight sublinear convergence rate of the proximal point algorithm for maximal monotone inclusion problems. \emph{SIAM Journal on Optimization} 30(3):1905--1921, 2020. \href{https://doi.org/10.1137/19M1299049}{doi:10.1137/19M1299049}.
+\bibitem{Guler} O.~G\"uler. On the convergence of the proximal point algorithm for convex minimization. \emph{SIAM Journal on Control and Optimization} 29(2):403--419, 1991. \href{https://doi.org/10.1137/0329022}{doi:10.1137/0329022}.
+\bibitem{Kim} D.~Kim. Accelerated proximal point method for maximally monotone operators. \emph{Mathematical Programming} 190:57--87, 2021. \href{https://doi.org/10.1007/s10107-021-01643-0}{doi:10.1007/s10107-021-01643-0}.
+\bibitem{Lieder} F.~Lieder. On the convergence rate of the Halpern-iteration. \emph{Optimization Letters} 15:405--418, 2021. \href{https://doi.org/10.1007/s11590-020-01617-9}{doi:10.1007/s11590-020-01617-9}.
+\bibitem{LM} P.-L.~Lions and B.~Mercier. Splitting algorithms for the sum of two nonlinear operators. \emph{SIAM Journal on Numerical Analysis} 16(6):964--979, 1979. \href{https://doi.org/10.1137/0716071}{doi:10.1137/0716071}.
+\bibitem{LH} K.~Liu and J.~Hu. Sharp last-iterate objective bounds for Douglas--Rachford splitting. \arx{2612.01305}, 2026.
+\bibitem{ParkRyu} J.~Park and E.~K.~Ryu. Exact optimal accelerated complexity for fixed-point iterations. \emph{Proceedings of the 39th International Conference on Machine Learning}, PMLR 162, 2022. \arx{2201.11413}.
+\bibitem{Rump} S.~M.~Rump. Verification methods: rigorous results using floating-point arithmetic. \emph{Acta Numerica} 19:287--449, 2010. \href{https://doi.org/10.1017/S096249291000005X}{doi:10.1017/S096249291000005X}.
+\bibitem{RTBG} E.~K.~Ryu, A.~B.~Taylor, C.~Bergeling and P.~Giselsson. Operator splitting performance estimation: tight contraction factors and optimal parameter selection. \emph{SIAM Journal on Optimization} 30(3):2251--2271, 2020. \href{https://doi.org/10.1137/19M1304854}{doi:10.1137/19M1304854}.
+\bibitem{Santamaria} M.~Santamaria. Sharp convergence of extended Douglas--Rachford splitting with variable relaxation. \arx{2611.29137}, 2026.
+\bibitem{TP} A.~Themelis and P.~Patrinos. Douglas--Rachford splitting and ADMM for nonconvex optimization: tight convergence results. \emph{SIAM Journal on Optimization} 30(1):149--181, 2020. \href{https://doi.org/10.1137/18M1163993}{doi:10.1137/18M1163993}.
+\bibitem{THGmp} A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur. Smooth strongly convex interpolation and exact worst-case performance of first-order methods. \emph{Mathematical Programming} 161:307--345, 2017. \href{https://doi.org/10.1007/s10107-016-1009-3}{doi:10.1007/s10107-016-1009-3}.
+\bibitem{THGcomp} A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur. Exact worst-case performance of first-order methods for composite convex optimization. \emph{SIAM Journal on Optimization} 27(3):1283--1313, 2017. \href{https://doi.org/10.1137/16M108104X}{doi:10.1137/16M108104X}.
+\bibitem{Wang} B.~Wang, S.~Ma, J.~Yang and D.~Zhou. Relaxed proximal point algorithm: tight complexity bounds and acceleration without momentum. \emph{INFORMS Journal on Optimization} 8(2):141--162, 2026, \href{https://doi.org/10.1287/ijoo.2025.0075}{doi:10.1287/ijoo.2025.0075}; also \arx{2410.08890}. Lemma and remark numbers refer to arXiv version~1.
+\bibitem{ZAdK} M.~Zamani, H.~Abbaszadehpeivasti and E.~de~Klerk. The exact worst-case convergence rate of the alternating direction method of multipliers. \emph{Mathematical Programming} 208:243--276, 2024. \href{https://doi.org/10.1007/s10107-023-02037-0}{doi:10.1007/s10107-023-02037-0}.
+\end{thebibliography}
+\end{document}

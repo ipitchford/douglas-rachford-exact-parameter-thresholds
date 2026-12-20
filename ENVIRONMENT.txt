@@ -1,0 +1,15 @@
+Environment
+Proof checks, run as listed in README.md: verify/relaxation/verify.sh (Part I) needs Python 3.14 with SymPy 1.14.0 and
+mpmath 1.3.0; verify/stepsize/verify.sh (Part II) needs Python 3.10 or newer and no packages; the independent checks in
+verify/independent/ need the standard library, and check_two_step_sym.py also SymPy 1.14.0 and mpmath 1.3.0. The verifiers
+run their main checks under python -O by design and rely on explicit checks, not assert statements. One thread (OMP,
+OpenBLAS, MKL, vecLib, BLIS and NumExpr thread variables set to 1). Paper: pdfLaTeX (TeX Live 2026) through latexmk with
+paper/latexmkrc. The numerical programs in verify/numerics/ (CVXPY, Clarabel, NumPy, Matplotlib) are evidence only and are
+not part of any proof. Not formalised: there are no proof-assistant files in this release.
+Release replay (20 December 2026, macOS on Apple silicon, one thread, uv 0.10.4 (Homebrew 2026-02-17)): Part I and check_two_step_sym.py under
+CPython 3.14.7 optimize 0 sympy 1.14.0 mpmath 1.3.0; Part II and the two exact counterexample checks under CPython 3.14.7
+(standard library); table and figure regeneration under CPython 3.12.11 matplotlib 3.9.2 numpy 2.2.6; Latexmk, John Collins, 9 March 2026. Version 4.88; pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026).
+CI: GitHub runner ubuntu-24.04 with uv 0.10.4 and the same package versions. It checks SHA256SUMS, runs both verifiers in
+full mode, runs the three independent checks and compares the output of each independent check with its recorded .out file after removing the three timing lines (real, user, sys) written by /usr/bin/time; all other lines must match exactly, regenerates paper/tab_map.tex from the stored numerical results and
+compares it exactly, and checks that an altered printed endpoint (Part II) and an altered printed certificate digest (Part I)
+are rejected. No compared output contains a timing line. Not a locked container.

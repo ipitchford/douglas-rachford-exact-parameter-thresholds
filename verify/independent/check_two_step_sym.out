@@ -1,0 +1,20 @@
+identity residual numerator is zero: True
+J -M12 min on grid [0,0.3233]: 3.6516638245320263
+J -M21 min on grid [0,0.3233]: 3.1149804359478797
+J r1 min on grid [0,0.3233]: 0.0
+J r2 min on grid [0,0.3233]: 2.4504823506925932
+J t1 min on grid [0,0.3233]: 0.0
+J t2 min on grid [0,0.3233]: 1.5120031698860301
+K -M12 min on grid [0,0.3233]: 2.4504823506925932
+K -M21 min on grid [0,0.3233]: 4.0
+K r1 min on grid [0,0.3233]: 0.0
+K r2 min on grid [0,0.3233]: 2.4504823506925932
+K t1 min on grid [0,0.3233]: 0.0
+K t2 min on grid [0,0.3233]: 4.0
+s*= 0.324518888125461  lambda*= 1.3966414523312320473
+F(lambda*)= -1.1369e-13
+Res_s(P,G)/F = 256
+F irreducible over Q: True
+real 112.92
+user 112.12
+sys 0.37

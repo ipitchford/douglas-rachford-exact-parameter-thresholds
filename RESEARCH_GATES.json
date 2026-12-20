@@ -1,0 +1,174 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 20 December 2026 for 0.1.0-candidate from the internal domain review (20 December 2026), REVIEW.md, CHECKS.md and Sections 1.4, 23 and 24 of the paper. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: for f convex with 1/beta-Lipschitz gradient and r closed convex, the bound (1+(N-1)lambda)^2 ||d_N||^2 <= dist(w_1, Fix)^2 holds for all data with 0 < gamma <= beta and all N exactly when lambda <= lambda*, the degree-nine algebraic number 1.39664145233123...; it fails at N = 2 in R^3 with gamma = beta for every larger lambda; all N >= 3 are safe through 7/5",
+   "unit": "statement",
+   "paperLocation": "abstract; Section 1.1, Theorem 1; Part I (Sections 2 to 10)",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "the 17 December 2026 Evidence Press release (10.5281/zenodo.25345548) and its paper; arXiv:2410.08890v1 and the INFORMS Journal on Optimization version of Wang, Ma, Yang and Zhou; arXiv:2509.06676v2; Crossref records of all cited articles; the Evidence Press catalogue (feed.json); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "exact worst-case fixed-point residual of relaxed Douglas-Rachford splitting with a smooth term; largest relaxation and largest proximal stepsize keeping the proximal-point constant; tight rates of the relaxed proximal point method"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "arXiv abstract pages 2612.01305 and 2611.29137; performance-estimation literature on operator splitting and ADMM (Drori-Teboulle; Taylor-Hendrickx-Glineur; Ryu-Taylor-Bergeling-Giselsson; Zamani-Abbaszadehpeivasti-de Klerk); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "performance estimation Douglas-Rachford ADMM tight residual all horizons; stepsize threshold sharp last-iterate Douglas-Rachford; variable relaxation Douglas-Rachford sharp convergence"
+    }
+   ],
+   "closestPriorWork": "the 17 December 2026 Evidence Press release 10.5281/zenodo.25345548 (bound for lambda <= 11/10, violations from 2797/2000, numerical estimate 1.3969); Wang, Ma, Yang and Zhou (2026) for f = 0 and lambda <= sqrt 2",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "closes the interval left open by the earlier release; the proximal-point case and its extremal example are credited to Wang et al.; no priority claim"
+  },
+  {
+   "claim": "Theorem 2: at lambda = 1 the bound holds for all N exactly when gamma/beta <= theta*, theta* in (2.838388204771799191305150785606, ...607), algebraic; theta_6 = theta*, theta_N >= 71/25 for N != 6, enclosures for N <= 20; a violation at N = 6 in R^5 for every larger theta",
+   "unit": "statement",
+   "paperLocation": "Section 1.1, Theorem 2; Part II (Sections 11 to 22)",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "the 17 December 2026 Evidence Press release (10.5281/zenodo.25345548) and its paper; arXiv:2410.08890v1 and the INFORMS Journal on Optimization version of Wang, Ma, Yang and Zhou; arXiv:2509.06676v2; Crossref records of all cited articles; the Evidence Press catalogue (feed.json); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "exact worst-case fixed-point residual of relaxed Douglas-Rachford splitting with a smooth term; largest relaxation and largest proximal stepsize keeping the proximal-point constant; tight rates of the relaxed proximal point method"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "arXiv abstract pages 2612.01305 and 2611.29137; performance-estimation literature on operator splitting and ADMM (Drori-Teboulle; Taylor-Hendrickx-Glineur; Ryu-Taylor-Bergeling-Giselsson; Zamani-Abbaszadehpeivasti-de Klerk); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "performance estimation Douglas-Rachford ADMM tight residual all horizons; stepsize threshold sharp last-iterate Douglas-Rachford; variable relaxation Douglas-Rachford sharp convergence"
+    }
+   ],
+   "closestPriorWork": "the 17 December 2026 release (numerical observation of a stepsize threshold near 2.8 only); Liu and Hu, arXiv:2612.01305, report a stepsize threshold for a different error measure (objective value at the last proximal point)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "different error measure in Liu and Hu, described only as far as its abstract states; no priority claim"
+  },
+  {
+   "claim": "Lemma 5 (interpolation in list coordinates) and Proposition 6 (lifting strictly feasible reduced data to actual functions)",
+   "unit": "method",
+   "paperLocation": "Sections 12 to 14",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "arXiv abstract pages 2612.01305 and 2611.29137; performance-estimation literature on operator splitting and ADMM (Drori-Teboulle; Taylor-Hendrickx-Glineur; Ryu-Taylor-Bergeling-Giselsson; Zamani-Abbaszadehpeivasti-de Klerk); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "performance estimation Douglas-Rachford ADMM tight residual all horizons; stepsize threshold sharp last-iterate Douglas-Rachford; variable relaxation Douglas-Rachford sharp convergence"
+    }
+   ],
+   "closestPriorWork": "Taylor, Hendrickx and Glineur (2017), smooth convex interpolation and composite performance estimation",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the interpolation conditions are attributed; the lifting argument is stated as a possibly reusable step, not as a new technique"
+  },
+  {
+   "claim": "Numerical map of the safe region (N <= 10), excess beyond the thresholds, and integer-relation search for theta*",
+   "unit": "method",
+   "paperLocation": "Section 23, Tables 4 and 5, Figure 1",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "arXiv abstract pages 2612.01305 and 2611.29137; performance-estimation literature on operator splitting and ADMM (Drori-Teboulle; Taylor-Hendrickx-Glineur; Ryu-Taylor-Bergeling-Giselsson; Zamani-Abbaszadehpeivasti-de Klerk); internal domain review, 20 December 2026 (private input, not shipped)",
+     "query": "performance estimation Douglas-Rachford ADMM tight residual all horizons; stepsize threshold sharp last-iterate Douglas-Rachford; variable relaxation Douglas-Rachford sharp convergence"
+    }
+   ],
+   "closestPriorWork": "Drori and Teboulle (2014); Ryu, Taylor, Bergeling and Giselsson (2020)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "standard methodology; numbers are numerical evidence only and play no role in any proof"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Evidence Press (2026), Douglas-Rachford splitting with a smooth term (release of 17 December 2026)",
+   "usedFor": "the baseline results reused and extended (local identity, certificate through unit relaxation, counterexamples from 2797/2000)",
+   "readWhat": "paper Sections 2 to 9 and the numerical map",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25345548",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "B. Wang, S. Ma, J. Yang and D. Zhou, Relaxed proximal point algorithm: tight complexity bounds and acceleration without momentum, INFORMS Journal on Optimization 8(2), 2026; arXiv:2410.08890v1",
+   "usedFor": "the proximal-point bound and its extremal example",
+   "readWhat": "arXiv version 1: Lemma 2.3(i), Theorem 3.1, Remark 3.1",
+   "evidenceLocator": "https://doi.org/10.1287/ijoo.2025.0075",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "A. B. Taylor, J. M. Hendrickx and F. Glineur, Smooth strongly convex interpolation and exact worst-case performance of first-order methods, Math. Program. 161, 2017",
+   "usedFor": "interpolation conditions behind Lemma 5",
+   "readWhat": "interpolation theorem for smooth convex functions",
+   "evidenceLocator": "https://doi.org/10.1007/s10107-016-1009-3",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "H. Abbaszadehpeivasti and M. Zamani, On the convergence rate of the Douglas-Rachford splitting algorithm, arXiv:2509.06676v2",
+   "usedFor": "the cocoercive conjecture that motivates the gradient setting",
+   "readWhat": "Conjecture 3.5 (HTML numbering)",
+   "evidenceLocator": "https://arxiv.org/abs/2509.06676",
+   "date": "2026-12-20"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The boundary of the safe region between the two exact points is known only numerically",
+   "closingQuestion": "Is the boundary a finite union of algebraic arcs, one per deciding horizon?",
+   "triedOrSearched": "numerical map for N <= 10 and 25 values of theta (Section 23.1)",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a certificate family for every deciding horizon",
+   "whyNotClosedNow": "stated in Corollary 3, Section 23 and open question 1"
+  },
+  {
+   "limitation": "The threshold for a fixed gamma < beta is not determined",
+   "closingQuestion": "Does the parametrized one-update identity extend to theta < 1?",
+   "triedOrSearched": "numerically the one-update threshold rises from lambda* towards sqrt 2 (Section 23.1)",
+   "estimatedCost": "weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a parametrized identity",
+   "whyNotClosedNow": "stated in Theorem 1, the abstract and open question 2"
+  },
+  {
+   "limitation": "The minimal polynomial of theta* is unknown",
+   "closingQuestion": "Can elimination from the rank-four and rank-eight structure produce it?",
+   "triedOrSearched": "theta* to about 1980 digits and an LLL search to degree 80 (Section 23.3)",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "no small relation exists; elimination is large",
+   "whyNotClosedNow": "stated in Section 23.3 and open question 5"
+  },
+  {
+   "limitation": "The violations need three and five dimensions; the reversed order of proximal steps and variable parameters are not covered",
+   "closingQuestion": "What is the smallest violating dimension?",
+   "triedOrSearched": "none beyond the constructions",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the question posed",
+   "whyNotClosedNow": "stated in open question 6"
+  },
+  {
+   "limitation": "Not peer reviewed; not formalised in a proof assistant; checks were internal and AI-assisted; the Part I block and tail identities rely on a SymPy derivation",
+   "closingQuestion": "Can a specialist referee or a proof assistant confirm the reductions?",
+   "triedOrSearched": "five internal reviewer perspectives, two adversarial model reviews, independent re-derivation of the one-update identity and independent exact checks of both counterexamples",
+   "estimatedCost": "weeks of specialist reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external refereeing",
+   "whyNotClosedNow": "external review is outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "review lead, with the internal AI-assisted review",
+  "date": "2026-12-20",
+  "proposals": [
+   "merge the relaxation and stepsize endpoints into one paper about the safe region",
+   "map the region between the two exact points numerically",
+   "measure how large the failure is beyond the thresholds",
+   "search for the minimal polynomial of theta*"
+  ],
+  "actions": [
+   "one paper with Corollary 3 and Figure 1",
+   "Section 23.1, Table 4, Figure 1",
+   "Section 23.2, Table 5",
+   "Section 23.3 (no relation of small height up to degree 80)"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Exact relaxation and stepsize thresholds for the sharp Douglas–Rachford residual bound"
+abstract: "Unrefereed research candidate. Douglas–Rachford splitting and its dual form ADMM solve problems of the form \"smooth convex term plus simple convex term\" and are usually stopped when one step becomes short. For the proximal point method, the special case without a smooth term, the exact worst-case length of the step after N−1 updates with relaxation λ ≤ √2 is λD/[1+(N−1)λ], where D is the initial distance to a fixed point (Wang, Ma, Yang and Zhou). With a smooth term, whose gradient is 1/β-Lipschitz, two parameters can be tuned: the relaxation λ and the proximal parameter γ, measured by θ = γ/β. The question is for which (θ, λ) the same bound holds for every instance and every horizon. The Evidence Press release of 17 December 2026 (https://doi.org/10.5281/zenodo.25345548) proved it for θ ≤ 1 and λ ≤ 11/10 and found violations from λ = 2797/2000. This paper determines two exact points of the boundary of the safe region. Theorem 1 (proved, computer-assisted): the bound holds for all data with γ ≤ β and every horizon exactly when λ ≤ λ* ≈ 1.3966414523, the root of a degree-nine integer polynomial (an algebraic number of degree nine). For every λ > λ* it fails after a single update in three dimensions with γ = β, while every run with two or more updates stays safe through λ = 7/5. This closes the interval left open by the 17 December release and supersedes its numerical estimate 1.3969. Theorem 2 (proved, computer-assisted): at unit relaxation the bound holds for every horizon exactly when θ ≤ θ* ≈ 2.8383882048 (enclosed to 30 digits; θ* is algebraic). It is decided by the sixth residual alone: for every θ > θ* it fails at N = 6 in five dimensions, while every other horizon is safe through θ = 71/25; per-horizon thresholds are enclosed for N ≤ 20. Both thresholds are sharp: the bound is attained up to them and fails, for actual convex functions, beyond them. The proofs combine explicit identities, exact rational certificates and a certified isolation of a polynomial root, and replay in seconds. Numerical only: a performance-estimation map indicates that along the boundary between the two exact points the deciding horizon moves from the second residual to the sixth, and that just beyond either threshold the worst-case excess is small (below 10⁻³ over λ ≤ 1.40 at θ = 1 and θ ≤ 2.9 at λ = 1). An integer-relation search finds no polynomial of degree ≤ 80 and small height vanishing at θ*. Scope: Theorem 1 concerns the whole class γ ≤ β (the counterexample uses γ = β); the threshold for a fixed smaller γ is not determined. Theorem 2 concerns λ = 1. The rest of the boundary of the safe region is described only numerically, the minimal polynomial of θ* is open, and the violations need three and five dimensions. Failure of the bound is not divergence: the method converges for 0 < λ < 2. The common ADMM overrelaxation defaults 1.5 to 1.8 lie above λ*, and applying the statements to ADMM needs the corresponding dual term to be smooth. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. Two exact verifiers replay every certificate and check the digests, endpoints and tables printed in the paper; independent programs re-derive the one-update identity and recheck both rational counterexamples in exact arithmetic; an independent performance-estimation program reproduces both thresholds numerically; and each theorem received an adversarial review by a separate language model. At release the frozen package was replayed once from a fresh extraction, and altered copies of the printed data were rejected."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25459947"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25459947"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25459946"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/douglas-rachford-exact-parameter-thresholds"
+url: "https://evidencepress.org/releases/douglas-rachford-exact-parameter-thresholds/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "Douglas–Rachford splitting"
+  - "ADMM"
+  - "fixed-point residual"
+  - "relaxation"
+  - "stepsize"
+  - "performance estimation"
+  - "exact worst-case bounds"
+  - "proximal point method"
+  - "computer-assisted proof"
+  - "rational certificates"
+preferred-citation:
+  type: article
+  title: "Exact relaxation and stepsize thresholds for the sharp Douglas–Rachford residual bound"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25459947"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
